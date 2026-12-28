@@ -7,8 +7,14 @@ import org.junit.Test
 import java.io.File
 
 class MyanmarLayoutValidationTest {
-    private fun asset(name: String): File =
-        File("src/main/assets/layouts/$name").also { require(it.isFile) { "Missing layout asset: ${it.path}" } }
+    private fun asset(name: String): File {
+        val candidates = listOf(
+            File("src/main/assets/layouts/$name"),
+            File("app/src/main/assets/layouts/$name")
+        )
+        return candidates.firstOrNull { it.isFile }
+            ?: error("Missing layout asset: $name")
+    }
 
     @Test
     fun myanmarLayout_containsAll34Consonants_withoutDuplicates() {
