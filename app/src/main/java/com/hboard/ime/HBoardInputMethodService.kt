@@ -63,6 +63,7 @@ class HBoardInputMethodService : InputMethodService() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(5), dp(5), dp(5), dp(7))
+            minimumHeight = dp(290)
             setBackgroundColor(0xFF151D27.toInt())
         }
         visibleRows.forEach { rowSpec ->
@@ -76,15 +77,15 @@ class HBoardInputMethodService : InputMethodService() {
                 } else key.label
                 val isShiftKeyActive = key.action == KeyAction.SHIFT && shifted
                 val keyView = TextView(this).apply {
-                    text = if (isShiftKeyActive) "⇧\\nON" else shownLabel
+                    text = if (isShiftKeyActive) "⇧" else shownLabel
                     // Keep multi-code-point Myanmar labels readable in the ten-key Shift row.
                     val labelCodePoints = shownLabel.codePointCount(0, shownLabel.length)
                     textSize = when {
                         isShiftKeyActive -> 15f
-                        labelCodePoints >= 4 -> 12f
-                        labelCodePoints == 3 -> 14f
-                        labelCodePoints == 2 -> 16f
-                        else -> 19f
+                        labelCodePoints >= 4 -> 13f
+                        labelCodePoints == 3 -> 15f
+                        labelCodePoints == 2 -> 18f
+                        else -> 21f
                     }
                     maxLines = 1
                     includeFontPadding = true
@@ -92,6 +93,9 @@ class HBoardInputMethodService : InputMethodService() {
                         else android.graphics.Typeface.DEFAULT
                     gravity = Gravity.CENTER
                     setTextColor(0xFFF8FAFC.toInt())
+                    if (key.action == KeyAction.SHIFT || key.action == KeyAction.ENTER || key.action == KeyAction.MODE_SWITCH) {
+                        setShadowLayer(dp(2).toFloat(), 0f, dp(2).toFloat(), 0xAA000000.toInt())
+                    }
                     background = keyBackground(key, shifted)
                     isSelected = isShiftKeyActive
                     isActivated = isShiftKeyActive
@@ -112,7 +116,10 @@ class HBoardInputMethodService : InputMethodService() {
                         }
                         false
                     }
-                    setOnClickListener { dispatchKey(key) }
+                    setOnClickListener {
+                        showTapPreview(key, this)
+                        dispatchKey(key)
+                    }
                     setOnLongClickListener {
                         if (key.popup.isEmpty()) false else {
                             showKeyPopup(key, this)
@@ -141,7 +148,18 @@ class HBoardInputMethodService : InputMethodService() {
                     0xFF303B49.toInt()
                 else -> 0xFF263241.toInt()
             }
-            setColor(color)
+            val top = when (key.action) {
+                KeyAction.ENTER -> 0xFF60A5FA.toInt()
+                KeyAction.SHIFT -> if (isShifted) 0xFF38BDF8.toInt() else 0xFF64748B.toInt()
+                else -> 0xFF465568.toInt()
+            }
+            val bottom = when (key.action) {
+                KeyAction.ENTER -> 0xFF1D4ED8.toInt()
+                KeyAction.SHIFT -> if (isShifted) 0xFF075985.toInt() else 0xFF263241.toInt()
+                else -> color
+            }
+            orientation = GradientDrawable.Orientation.TOP_BOTTOM
+            colors = intArrayOf(top, bottom)
             if (key.action == KeyAction.SHIFT && isShifted) {
                 setStroke(dp(2), 0xFFFFFFFF.toInt())
             } else {
@@ -190,6 +208,53 @@ class HBoardInputMethodService : InputMethodService() {
                 refreshKeyboard()
             }
         }
+    }
+
+
+    /** Brief centered key preview on ordinary tap, separate from long-press choices. */
+    private fun showTapPreview(key: KeyboardKey, anchor: View) {
+        dismissKeyPopup()
+        val decor = window?.window?.decorView ?: return
+        val frame = Rect()
+        decor.getWindowVisibleDisplayFrame(frame)
+        val location = IntArray(2)
+        val decorLocation = IntArray(2)
+        anchor.getLocationOnScreen(location)
+        decor.getLocationOnScreen(decorLocation)
+        val width = dp(52)
+        val height = dp(48)
+        val x = (location[0] + anchor.width / 2 - width / 2)
+            .coerceIn(frame.left, (frame.right - width).coerceAtLeast(frame.left))
+        val y = (location[1] - height - dp(8))
+            .coerceIn(frame.top, (frame.bottom - height).coerceAtLeast(frame.top))
+        val previewText = TextView(this).apply {
+            text = if (key.output.isNotEmpty()) key.output else key.label
+            textSize = 23f
+            gravity = Gravity.CENTER
+            setTextColor(0xFFFFFFFF.toInt())
+            elevation = dp(9).toFloat()
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xFF64748B.toInt(), 0xFF1E293B.toInt())
+            ).apply {
+                cornerRadius = dp(12).toFloat()
+                setStroke(dp(1), 0x66FFFFFF)
+            }
+        }
+        val popup = PopupWindow(previewText, width, height, false).apply {
+            isTouchable = false
+            isOutsideTouchable = false
+            elevation = dp(9).toFloat()
+        }
+        popupWindow = popup
+        popup.setOnDismissListener { if (popupWindow === popup) popupWindow = null }
+        popup.showAtLocation(
+            decor, Gravity.TOP or Gravity.START,
+            x - decorLocation[0], y - decorLocation[1]
+        )
+        anchor.postDelayed({
+            if (popupWindow === popup) dismissKeyPopup()
+        }, 180L)
     }
 
     private fun showKeyPopup(key: KeyboardKey, anchor: View) {
