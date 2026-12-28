@@ -242,21 +242,46 @@ class HBoardInputMethodService : InputMethodService() {
             }
             elevation = dp(12).toFloat()
         }
-        panel.addView(TextView(this).apply {
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(2), dp(2), dp(2), dp(8))
+        }
+        header.addView(TextView(this).apply {
             text = "Clipboard history"
             textSize = 14f
             setTextColor(0xFF94A3B8.toInt())
-            setPadding(dp(2), dp(2), dp(2), dp(8))
-        })
+        }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         val scroll = android.widget.ScrollView(this)
         val items = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        if (history.isEmpty()) {
+        fun showEmptyClipboardState() {
+            items.removeAllViews()
             items.addView(TextView(this).apply {
                 text = "No clipboard items available"
                 textSize = 14f
                 setTextColor(0xFFF8FAFC.toInt())
                 setPadding(dp(4), dp(12), dp(4), dp(12))
             })
+        }
+        header.addView(TextView(this).apply {
+            text = "Clear"
+            textSize = 13f
+            gravity = Gravity.CENTER
+            setTextColor(0xFFF8FAFC.toInt())
+            setPadding(dp(10), dp(5), dp(10), dp(5))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(8).toFloat()
+                setColor(0xFF334155.toInt())
+            }
+            setOnClickListener {
+                prefs.edit().remove("clipboard_history").apply()
+                history.clear()
+                showEmptyClipboardState()
+            }
+        })
+        panel.addView(header)
+        if (history.isEmpty()) {
+            showEmptyClipboardState()
         } else {
             history.take(20).forEach { clipText ->
                 val item = TextView(this).apply {
