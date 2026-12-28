@@ -12,31 +12,37 @@ class SyllableComposer {
         return result
     }
     fun clear() = buffer.setLength(0)
-    /** Delete one Myanmar syllable cluster or one non-Myanmar code point. */
+
+    /** Deletes one full Myanmar cluster (including virama stacks) or one code point. */
     fun deleteClusterOrChar(): String {
         if (buffer.isEmpty()) return ""
-        var start = buffer.length - 1
-        if (Character.isLowSurrogate(buffer[start]) && start > 0 &&
-            Character.isHighSurrogate(buffer[start - 1])) start--
-        val last = buffer.codePointAt(start)
-        if (isMark(last) || last == 0x1039 || last == 0x103A) {
-            while (start > 0) {
-                val cp = buffer.codePointBefore(start)
-                if (!isMark(cp) && cp != 0x1039 && cp != 0x103A) break
-                start -= Character.charCount(cp)
-            }
-            if (start > 0) {
-                val base = buffer.codePointBefore(start)
-                if (isBase(base)) start -= Character.charCount(base)
-                while (start > 0 && buffer.codePointBefore(start) == 0x1039) {
-                    start--
-                    if (start > 0 && buffer.codePointBefore(start) in 0x1000..0x1021) start--
+        var start = buffer.length
+        var cp = buffer.codePointBefore(start)
+        if (!isMyanmarBase(cp) && !isMark(cp) && cp != 0x1039 && cp != 0x103A) {
+            buffer.delete(start - Character.charCount(cp), start)
+            return buffer.toString()
+        }
+        while (start > 0) {
+            cp = buffer.codePointBefore(start)
+            if (!isMark(cp) && cp != 0x1039 && cp != 0x103A) break
+            start -= Character.charCount(cp)
+        }
+        if (start > 0) {
+            cp = buffer.codePointBefore(start)
+            if (isMyanmarBase(cp)) start -= Character.charCount(cp)
+            while (start > 0 && buffer.codePointBefore(start) == 0x1039) {
+                start -= Character.charCount(0x1039)
+                if (start > 0) {
+                    val stacked = buffer.codePointBefore(start)
+                    if (stacked in 0x1000..0x1021) start -= Character.charCount(stacked)
                 }
             }
-        } else start -= Character.charCount(last)
+            // Include leading kinzi if this cluster begins with NGA + ASAT + VIRAMA.
+            if (start >= 3 && buffer.substring(start - 3, start) == "\u1004\u103A\u1039") start -= 3
+        }
         buffer.delete(start, buffer.length)
         return buffer.toString()
     }
-    private fun isBase(cp: Int) = cp in 0x1000..0x1021 || cp in 0x1023..0x102A
+    private fun isMyanmarBase(cp: Int) = cp in 0x1000..0x1021 || cp in 0x1023..0x102A
     private fun isMark(cp: Int) = cp in 0x102B..0x103E || cp in 0x1056..0x1059
 }
