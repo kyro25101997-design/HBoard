@@ -17,6 +17,7 @@ import com.hboard.layout.KeyboardLayoutParser
 import com.hboard.layout.PopupPositionCalculator
 import com.hboard.layout.PopupRect
 import com.hboard.unicode.MyanmarSyllableComposer
+import java.util.Locale
 
 /** JSON-driven IME: each language can provide an optional dedicated Shift layer. */
 class HBoardInputMethodService : InputMethodService() {
@@ -70,8 +71,11 @@ class HBoardInputMethodService : InputMethodService() {
                 gravity = Gravity.CENTER
             }
             rowSpec.keys.forEach { key ->
+                val shownLabel = if (shifted && data.shiftRows.isEmpty() && key.action == KeyAction.INPUT) {
+                    key.label.uppercase(Locale.ROOT)
+                } else key.label
                 val keyView = TextView(this).apply {
-                    text = key.label
+                    text = shownLabel
                     textSize = 19f
                     gravity = Gravity.CENTER
                     setTextColor(0xFFF1F5F9.toInt())
@@ -113,7 +117,11 @@ class HBoardInputMethodService : InputMethodService() {
     private fun dispatchKey(key: KeyboardKey) {
         when (key.action) {
             KeyAction.INPUT -> {
-                typeText(key.output)
+                val activeLayout = layout
+                val output = if (shifted && activeLayout?.shiftRows.isNullOrEmpty()) {
+                    key.output.uppercase(Locale.ROOT)
+                } else key.output
+                typeText(output)
                 if (shifted) {
                     shifted = false
                     refreshKeyboard()
