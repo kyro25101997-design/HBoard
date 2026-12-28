@@ -1,25 +1,32 @@
 package com.hboard.ime
 
+import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
 import android.inputmethodservice.InputMethodService
 import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.TextView
 import com.hboard.layout.KeyAction
 import com.hboard.layout.KeyboardKey
 import com.hboard.layout.KeyboardLayout
 import com.hboard.layout.KeyboardLayoutParser
+import com.hboard.layout.PopupPositionCalculator
+import com.hboard.layout.PopupRect
 import com.hboard.unicode.MyanmarSyllableComposer
 import java.util.Locale
 
-/** JSON-driven IME: assets define every row and key; this service dispatches input only. */
+/** JSON-driven IME: assets define every row, key and popup; service only renders and dispatches. */
 class HBoardInputMethodService : InputMethodService() {
     private val parser = KeyboardLayoutParser()
     private val composer = MyanmarSyllableComposer()
     private var layout: KeyboardLayout? = null
     private var layoutId = "myanmar_basic"
     private var shifted = false
+    private var popupWindow: PopupWindow? = null
 
     override fun onCreateInputView(): View {
         layout = loadLayout(layoutId)
@@ -33,11 +40,13 @@ class HBoardInputMethodService : InputMethodService() {
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
+        dismissKeyPopup()
         finishComposition()
         super.onFinishInputView(finishingInput)
     }
 
     override fun onFinishInput() {
+        dismissKeyPopup()
         finishComposition()
         super.onFinishInput()
     }
@@ -70,6 +79,12 @@ class HBoardInputMethodService : InputMethodService() {
                     setBackgroundColor(keyColor(key))
                     isFocusable = false
                     setOnClickListener { dispatchKey(key) }
+                    setOnLongClickListener {
+                        if (key.popup.isEmpty()) false else {
+                            showKeyPopup(key, this)
+                            true
+                        }
+                    }
                 }
                 val params = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, key.weight)
                 params.setMargins(dp(2), dp(2), dp(2), dp(2))
@@ -107,12 +122,98 @@ class HBoardInputMethodService : InputMethodService() {
             KeyAction.SPACE -> typeText(" ")
             KeyAction.ENTER -> performEnter()
             KeyAction.MODE_SWITCH, KeyAction.LANGUAGE_SWITCH -> {
+                dismissKeyPopup()
                 finishComposition()
                 layoutId = if (layoutId == "myanmar_basic") "english_qwerty" else "myanmar_basic"
                 layout = loadLayout(layoutId)
                 refreshKeyboard()
             }
         }
+    }
+
+    private fun showKeyPopup(key: KeyboardKey, anchor: View) {
+        dismissKeyPopup()
+        val visibleFrame = Rect()
+        window?.window?.decorView?.getWindowVisibleDisplayFrame(visibleFrame)
+        val decor = window?.window?.decorView ?: return
+        val anchorLocation = IntArray(2)
+        val decorLocation = IntArray(2)
+        anchor.getLocationOnScreen(anchorLocation)
+        decor.getLocationOnScreen(decorLocation)
+
+        val itemWidth = dp(44)
+        val popupHeight = dp(48)
+        val contentWidth = itemWidth * key.popup.size
+        val availableWidth = (visibleFrame.width() - dp(12)).coerceAtLeast(itemWidth)
+        val popupWidth = contentWidth.coerceAtMost(availableWidth)
+
+        val scroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            isFillViewport = false
+            setBackground(
+                GradientDrawable().apply {
+                    setColor(0xFF202B38.toInt())
+                    cornerRadius = dp(13).toFloat()
+                    setStroke(dp(1), 0x44FFFFFF)
+                }
+            )
+        }
+        val choices = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        key.popup.forEach { choice ->
+            val item = TextView(this).apply {
+                text = choice
+                textSize = 20f
+                gravity = Gravity.CENTER
+                setTextColor(0xFFF8FAFC.toInt())
+                setOnClickListener {
+                    dismissKeyPopup()
+                    typeText(choice)
+                }
+            }
+            choices.addView(item, LinearLayout.LayoutParams(itemWidth, popupHeight))
+        }
+        scroll.addView(choices, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, popupHeight
+        ))
+
+        val popup = PopupWindow(scroll, popupWidth, popupHeight, true).apply {
+            isOutsideTouchable = true
+            isTouchable = true
+            elevation = dp(10).toFloat()
+            setBackgroundDrawable(
+                GradientDrawable().apply {
+                    setColor(0xFF202B38.toInt())
+                    cornerRadius = dp(13).toFloat()
+                }
+            )
+        }
+        val position = PopupPositionCalculator.calculate(
+            keyX = anchorLocation[0],
+            keyY = anchorLocation[1],
+            keyWidth = anchor.width,
+            keyHeight = anchor.height,
+            popupWidth = popupWidth,
+            popupHeight = popupHeight,
+            visibleFrame = PopupRect(
+                visibleFrame.left, visibleFrame.top, visibleFrame.right, visibleFrame.bottom
+            ),
+            margin = dp(7)
+        )
+        popupWindow = popup
+        popup.showAtLocation(
+            decor,
+            Gravity.TOP or Gravity.START,
+            position.x - decorLocation[0],
+            position.y - decorLocation[1]
+        )
+    }
+
+    private fun dismissKeyPopup() {
+        popupWindow?.dismiss()
+        popupWindow = null
     }
 
     private fun typeText(value: String) {
@@ -133,11 +234,7 @@ class HBoardInputMethodService : InputMethodService() {
             return
         }
         composer.finish().forEach { event ->
-            if (event is MyanmarSyllableComposer.Event.Commit) {
-                // commitText replaces the active composing span; calling finishComposingText
-                // first would finalize it and then insert the same text a second time.
-                connection.commitText(event.text, 1)
-            }
+            if (event is MyanmarSyllableComposer.Event.Commit) connection.commitText(event.text, 1)
         }
     }
 

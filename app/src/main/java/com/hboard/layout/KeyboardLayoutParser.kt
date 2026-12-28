@@ -1,4 +1,5 @@
 package com.hboard.layout
+
 import com.google.gson.Gson
 import com.google.gson.JsonParseException
 
@@ -29,6 +30,12 @@ class KeyboardLayoutParser(private val gson: Gson = Gson()) {
                 require(key.weight > 0f) { "Invalid key weight: " + key.id }
                 if (key.action == KeyAction.INPUT) {
                     require(key.output.isNotEmpty()) { "Input output must not be empty: " + key.id }
+                }
+                require(key.popup.distinct().size == key.popup.size) {
+                    "Duplicate popup choice for key: " + key.id
+                }
+                require(key.popup.none { it.isEmpty() }) {
+                    "Empty popup choice for key: " + key.id
                 }
             }
         }

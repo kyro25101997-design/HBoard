@@ -1,6 +1,8 @@
 package com.hboard.layout
+
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class KeyboardLayoutParserTest {
@@ -11,6 +13,17 @@ class KeyboardLayoutParserTest {
         val layout = parser.parse(json)
         assertEquals("က", layout.rows[0].keys[0].output)
         assertEquals("ေ", layout.rows[0].keys[1].output)
+    }
+
+    @Test fun parsesPerKeyPopupOptions() {
+        val json = """{"schemaVersion":1,"id":"my","language":"my_MM","rows":[{"keys":[{"id":"ka","label":"က","popup":["က","က္က","ကျ"]}]}]}"""
+        val layout = parser.parse(json)
+        assertEquals(listOf("က", "က္က", "ကျ"), layout.rows[0].keys[0].popup)
+    }
+
+    @Test fun rejectsDuplicatePopupChoices() {
+        val json = """{"schemaVersion":1,"id":"my","language":"my_MM","rows":[{"keys":[{"id":"ka","label":"က","popup":["က","က"]}]}]}"""
+        assertThrows(IllegalArgumentException::class.java) { parser.parse(json) }
     }
 
     @Test fun rejectsDuplicateKeyIds() {

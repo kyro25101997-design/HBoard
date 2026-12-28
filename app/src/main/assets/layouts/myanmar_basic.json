@@ -4,24 +4,24 @@
   "language": "my_MM",
   "rows": [
     {"weight":1.0,"keys":[
-      {"id":"ka","label":"က","output":"က"},
-      {"id":"kha","label":"ခ","output":"ခ"},
-      {"id":"ga","label":"ဂ","output":"ဂ"},
-      {"id":"gha","label":"ဃ","output":"ဃ"},
-      {"id":"nga","label":"င","output":"င"}
+      {"id":"ka","label":"က","output":"က","popup":["က","က္က","ကျ","ကြ","ကွ","ကှ"]},
+      {"id":"kha","label":"ခ","output":"ခ","popup":["ခ","ချ","ခြ","ခွ","ခှ"]},
+      {"id":"ga","label":"ဂ","output":"ဂ","popup":["ဂ","ဂျ","ဂြ","ဂွ"]},
+      {"id":"gha","label":"ဃ","output":"ဃ","popup":["ဃ","ဃျ","ဃြ","ဃွ"]},
+      {"id":"nga","label":"င","output":"င","popup":["င","ငြ","ငွ","ငှ"]}
     ]},
     {"weight":1.0,"keys":[
-      {"id":"vowel_e","label":"ေ","output":"ေ"},
-      {"id":"ca","label":"စ","output":"စ"},
-      {"id":"cha","label":"ဆ","output":"ဆ"},
-      {"id":"ja","label":"ဇ","output":"ဇ"},
-      {"id":"nya","label":"ည","output":"ည"}
+      {"id":"vowel_e","label":"ေ","output":"ေ","popup":["ေ","ဲ","ိ","ီ"]},
+      {"id":"ca","label":"စ","output":"စ","popup":["စ","စျ","စြ","စွ"]},
+      {"id":"cha","label":"ဆ","output":"ဆ","popup":["ဆ","ဆျ","ဆြ","ဆွ"]},
+      {"id":"ja","label":"ဇ","output":"ဇ","popup":["ဇ","ဇျ","ဇြ","ဇွ"]},
+      {"id":"nya","label":"ည","output":"ည","popup":["ည","ညြ","ညွ","ညှ"]}
     ]},
     {"weight":1.0,"keys":[
       {"id":"shift","label":"⇧","action":"SHIFT","weight":1.3},
-      {"id":"ya","label":"ျ","output":"ျ"},
-      {"id":"ra","label":"ြ","output":"ြ"},
-      {"id":"wa","label":"ွ","output":"ွ"},
+      {"id":"ya","label":"ျ","output":"ျ","popup":["ျ","ြ","ွ","ှ"]},
+      {"id":"ra","label":"ြ","output":"ြ","popup":["ြ","ျ","ွ","ှ"]},
+      {"id":"wa","label":"ွ","output":"ွ","popup":["ွ","ျ","ြ","ှ"]},
       {"id":"backspace","label":"⌫","action":"BACKSPACE","weight":1.3}
     ]},
     {"weight":1.0,"keys":[
