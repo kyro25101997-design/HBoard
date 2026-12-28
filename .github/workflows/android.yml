@@ -51,25 +51,35 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Clean conflicting copied AppCompat resources
+      - name: Clean legacy copied Android resources
         shell: bash
         run: |
           set -euo pipefail
           RES="${{ env.PROJECT_DIR }}/app/src/main/res"
-          # AppCompat supplies these resources. Old copied copies in the app
-          # module are invalid nine-patches and conflict with the dependency.
-          find "$RES" -type f -name 'abc_*.9.png' -print -delete || true
+          # These old support-library nine-patches are malformed and are
+          # replaced by the AndroidX/AppCompat dependency resources.
+          find "$RES" -type f -name '*.9.png' -print -delete || true
           python3 - "$RES" <<'PY'
           import pathlib, re, sys
           root = pathlib.Path(sys.argv[1])
-          duplicate_attrs = {"navigationMode", "tintMode", "tickMarkTintMode", "autoSizeTextType"}
-          pattern = re.compile(r'\s*<attr\s+name=["\'](' + "|".join(sorted(duplicate_attrs)) + r')["\'][^>]*/>')
+          duplicate_attrs = {
+              "navigationMode", "tintMode", "tickMarkTintMode", "autoSizeTextType",
+              "actionBarSize", "checkMarkTintMode", "buttonTintMode",
+              "fontProviderFetchStrategy", "fontStyle", "showDividers",
+              "imageAspectRatioAdjust", "alphabeticModifiers", "buttonSize",
+              "thumbTintMode", "buttonGravity", "backgroundTintMode"
+          }
+          names = "|".join(re.escape(x) for x in sorted(duplicate_attrs, key=len, reverse=True))
+          pattern = re.compile(r'\s*<attr\s+name=["\'](?:' + names + r')["\'][^>]*/\s*>', re.S)
+          total = 0
           for path in root.glob("values*/*.xml"):
-              text = path.read_text(encoding="utf-8")
-              cleaned, count = pattern.subn("", text)
+              source = path.read_text(encoding="utf-8")
+              cleaned, count = pattern.subn("", source)
               if count:
                   path.write_text(cleaned, encoding="utf-8")
-                  print(f"Removed {count} duplicate AppCompat attr declaration(s) from {path}")
+                  total += count
+                  print(f"Removed {count} duplicate dependency attr declaration(s) from {path}")
+          print(f"Total duplicate attr declarations removed: {total}")
           PY
 
       - name: Build debug APK
