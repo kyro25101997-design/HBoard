@@ -168,8 +168,8 @@ class HBoardInputMethodService : InputMethodService() {
                 KeyAction.SHIFT -> if (isShifted) 0xFF075985.toInt() else 0xFF263241.toInt()
                 else -> color
             }
-            orientation = GradientDrawable.Orientation.TOP_BOTTOM
-            colors = intArrayOf(top, bottom)
+            setOrientation(GradientDrawable.Orientation.TOP_BOTTOM)
+            setColors(intArrayOf(top, bottom))
             if (key.action == KeyAction.SHIFT && isShifted) {
                 setStroke(dp(2), 0xFFFFFFFF.toInt())
             } else {
