@@ -162,22 +162,70 @@ class HBoardInputMethodService : InputMethodService() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
-        key.popup.forEach { choice ->
-            val item = TextView(this).apply {
+        val popupItems = key.popup.map { choice ->
+            TextView(this).apply {
                 text = choice
                 textSize = 20f
                 gravity = Gravity.CENTER
                 setTextColor(0xFFF8FAFC.toInt())
-                setOnClickListener {
-                    dismissKeyPopup()
-                    typeText(choice)
-                }
+                isClickable = false
+                isFocusable = false
+                background = popupItemBackground(false)
+            }.also { item ->
+                choices.addView(item, LinearLayout.LayoutParams(itemWidth, popupHeight))
             }
-            choices.addView(item, LinearLayout.LayoutParams(itemWidth, popupHeight))
         }
         scroll.addView(choices, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, popupHeight
         ))
+
+        var selectedIndex = -1
+        fun selectAt(rawX: Float) {
+            val location = IntArray(2)
+            scroll.getLocationOnScreen(location)
+            val index = PopupSelectionCalculator.indexAt(
+                rawX = rawX,
+                scrollLeftOnScreen = location[0],
+                scrollX = scroll.scrollX,
+                itemWidth = itemWidth,
+                itemCount = popupItems.size
+            )
+            if (index == selectedIndex) return
+            selectedIndex = index
+            popupItems.forEachIndexed { itemIndex, item ->
+                item.background = popupItemBackground(itemIndex == selectedIndex)
+            }
+            if (index >= 0) {
+                val itemLeft = index * itemWidth
+                val visibleLeft = scroll.scrollX
+                val visibleRight = visibleLeft + popupWidth
+                if (itemLeft < visibleLeft) scroll.scrollTo(itemLeft, 0)
+                else if (itemLeft + itemWidth > visibleRight) {
+                    scroll.scrollTo((itemLeft + itemWidth - popupWidth).coerceAtLeast(0), 0)
+                }
+            }
+        }
+        scroll.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN,
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    selectAt(event.rawX)
+                    true
+                }
+                android.view.MotionEvent.ACTION_UP -> {
+                    selectAt(event.rawX)
+                    val choice = key.popup.getOrNull(selectedIndex)
+                    dismissKeyPopup()
+                    if (choice != null) typeText(choice)
+                    true
+                }
+                android.view.MotionEvent.ACTION_CANCEL -> {
+                    dismissKeyPopup()
+                    true
+                }
+                else -> true
+            }
+        }
 
         val popup = PopupWindow(scroll, popupWidth, popupHeight, true).apply {
             isOutsideTouchable = true
@@ -202,6 +250,9 @@ class HBoardInputMethodService : InputMethodService() {
             ),
             margin = dp(7)
         )
+        popup.setOnDismissListener {
+            if (popupWindow === popup) popupWindow = null
+        }
         popupWindow = popup
         popup.showAtLocation(
             decor,
@@ -211,9 +262,16 @@ class HBoardInputMethodService : InputMethodService() {
         )
     }
 
+    private fun popupItemBackground(selected: Boolean): GradientDrawable =
+        GradientDrawable().apply {
+            cornerRadius = dp(9).toFloat()
+            setColor(if (selected) 0xFF3B82F6.toInt() else 0x00202B38)
+        }
+
     private fun dismissKeyPopup() {
-        popupWindow?.dismiss()
+        val popup = popupWindow
         popupWindow = null
+        popup?.dismiss()
     }
 
     private fun typeText(value: String) {
