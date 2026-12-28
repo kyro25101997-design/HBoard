@@ -206,18 +206,33 @@ class HBoardInputMethodService : InputMethodService() {
     }
 
     /** Shows the current system clipboard item in a small paste panel. */
+    /** Keeps a bounded history of clipboard items HBoard can actually read while open. */
     private fun showClipboardPanel() {
         dismissKeyPopup()
         val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-        val clipText = if (clipboard.hasPrimaryClip()) {
+        val prefs = getSharedPreferences("hboard_preferences", MODE_PRIVATE)
+        val history = try {
+            val json = org.json.JSONArray(prefs.getString("clipboard_history", "[]"))
+            (0 until json.length()).mapNotNull { json.optString(it).takeIf(String::isNotBlank) }.toMutableList()
+        } catch (_: Exception) { mutableListOf() }
+
+        val current = if (clipboard.hasPrimaryClip()) {
             clipboard.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
         } else ""
+        if (current.isNotBlank()) {
+            history.remove(current)
+            history.add(0, current)
+            val saved = org.json.JSONArray()
+            history.take(20).forEach(saved::put)
+            prefs.edit().putString("clipboard_history", saved.toString()).apply()
+        }
+
         val decor = window?.window?.decorView ?: return
         val frame = Rect()
         decor.getWindowVisibleDisplayFrame(frame)
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(12), dp(10), dp(12), dp(10))
+            setPadding(dp(10), dp(9), dp(10), dp(9))
             background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
                 intArrayOf(0xFF334155.toInt(), 0xFF111827.toInt())
@@ -227,30 +242,56 @@ class HBoardInputMethodService : InputMethodService() {
             }
             elevation = dp(12).toFloat()
         }
-        val heading = TextView(this).apply {
-            text = "Clipboard"
+        panel.addView(TextView(this).apply {
+            text = "Clipboard history"
             textSize = 14f
             setTextColor(0xFF94A3B8.toInt())
-        }
-        val preview = TextView(this).apply {
-            text = if (clipText.isBlank()) "Clipboard is empty" else clipText
-            textSize = 16f
-            maxLines = 4
-            setTextColor(0xFFF8FAFC.toInt())
-            setPadding(0, dp(8), 0, dp(10))
-            setOnClickListener {
-                if (clipText.isNotEmpty()) {
-                    finishComposition()
-                    currentInputConnection?.commitText(clipText, 1)
-                    dismissKeyPopup()
+            setPadding(dp(2), dp(2), dp(2), dp(8))
+        })
+        val scroll = android.widget.ScrollView(this)
+        val items = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        if (history.isEmpty()) {
+            items.addView(TextView(this).apply {
+                text = "No clipboard items available"
+                textSize = 14f
+                setTextColor(0xFFF8FAFC.toInt())
+                setPadding(dp(4), dp(12), dp(4), dp(12))
+            })
+        } else {
+            history.take(20).forEach { clipText ->
+                val item = TextView(this).apply {
+                    text = clipText
+                    textSize = 14f
+                    maxLines = 3
+                    setTextColor(0xFFF8FAFC.toInt())
+                    setPadding(dp(8), dp(9), dp(8), dp(9))
+                    background = GradientDrawable().apply {
+                        cornerRadius = dp(8).toFloat()
+                        setColor(0xFF202B38.toInt())
+                    }
+                    setOnClickListener {
+                        finishComposition()
+                        currentInputConnection?.commitText(clipText, 1)
+                        dismissKeyPopup()
+                    }
                 }
+                val params = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                params.setMargins(0, 0, 0, dp(5))
+                items.addView(item, params)
             }
         }
-        panel.addView(heading)
-        panel.addView(preview)
-        val popup = PopupWindow(panel,
+        scroll.addView(items)
+        panel.addView(scroll, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+        ))
+        val popup = PopupWindow(
+            panel,
             (frame.width() - dp(24)).coerceAtMost(dp(360)).coerceAtLeast(dp(220)),
-            LinearLayout.LayoutParams.WRAP_CONTENT, true).apply {
+            (frame.height() - dp(24)).coerceAtMost(dp(300)).coerceAtLeast(dp(150)),
+            true
+        ).apply {
             isTouchable = true
             isOutsideTouchable = true
             elevation = dp(12).toFloat()
