@@ -134,7 +134,7 @@ class HBoardInputMethodService : InputMethodService() {
                     setOnClickListener {
                         val preferences = getSharedPreferences("hboard_preferences", MODE_PRIVATE)
                         if (preferences.getBoolean("haptic_feedback_enabled", false)) {
-                            performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP)
+                            performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
                         }
                         if (preferences.getBoolean("key_preview_enabled", true)) {
                             showTapPreview(key, this)
