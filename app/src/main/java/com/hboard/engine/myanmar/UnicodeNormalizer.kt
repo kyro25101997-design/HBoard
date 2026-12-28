@@ -25,10 +25,12 @@ object UnicodeNormalizer {
             }
             val start = i
             var previous = '\u0000'
+            var seenBase = false
             while (i < value.length) {
                 val c = value[i]
-                if (isMyanmarBase(c) && i > start && previous != '\u1039') break
+                if (isMyanmarBase(c) && seenBase && previous != '\u1039') break
                 if (!isMyanmarBase(c) && !isMyanmarMark(c) && c != '\u200C' && c != '\u200D') break
+                if (isMyanmarBase(c)) seenBase = true
                 previous = c
                 i++
             }
@@ -47,23 +49,28 @@ object UnicodeNormalizer {
             source = source.substring(KINZI.length)
             KINZI
         } else ""
-        if (source.isEmpty() || !isMyanmarBase(source[0])) return prefix + source
+        if (source.isEmpty()) return prefix + source
+        val baseIndex = source.indexOfFirst { isMyanmarBase(it) }
+        if (baseIndex < 0) return prefix + source
 
-        val base = source[0]
+        val base = source[baseIndex]
+        // Marks typed before their base are retained and moved into their
+        // canonical category after the base, rather than left stranded.
+        val rest = source.substring(0, baseIndex) + source.substring(baseIndex + 1)
         val medials = StringBuilder()
         val stacks = StringBuilder()
         val asat = StringBuilder()
         val vowels = StringBuilder()
         val tones = StringBuilder()
         val unknown = StringBuilder()
-        var p = 1
-        while (p < source.length) {
-            val c = source[p]
+        var p = 0
+        while (p < rest.length) {
+            val c = rest[p]
             when {
                 c in medialOrder -> { medials.append(c); p++ }
-                c == '\u1039' && p + 1 < source.length && isConsonant(source[p + 1]) -> {
-                    stacks.append('\u1039').append(source[p + 1]); p += 2
-                    if (p < source.length && source[p] == '\u103A') {
+                c == '\u1039' && p + 1 < rest.length && isConsonant(rest[p + 1]) -> {
+                    stacks.append('\u1039').append(rest[p + 1]); p += 2
+                    if (p < rest.length && rest[p] == '\u103A') {
                         stacks.append('\u103A'); p++
                     }
                 }
