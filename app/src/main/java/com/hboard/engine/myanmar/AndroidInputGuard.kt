@@ -33,14 +33,9 @@ object AndroidInputGuard {
         val after = UnicodeNormalizer.normalize(before)
         if (before == after) return false
 
-        val oldStart = editText.selectionStart.coerceIn(0, before.length)
-        val oldEnd = editText.selectionEnd.coerceIn(0, before.length)
-        // Map each cursor endpoint through the normalized prefix, rather than
-        // applying one global length delta (which jumps cursors before edits).
-        val newStart = UnicodeNormalizer.normalize(before.substring(0, oldStart)).length
-        val newEnd = UnicodeNormalizer.normalize(before.substring(0, oldEnd)).length
+        val mapped = CursorPositionMapper.map(before, editText.selectionStart, editText.selectionEnd)
         editText.setText(after)
-        editText.setSelection(newStart.coerceIn(0, after.length), newEnd.coerceIn(0, after.length))
+        editText.setSelection(mapped.start.coerceIn(0, after.length), mapped.end.coerceIn(0, after.length))
         return true
     }
 
