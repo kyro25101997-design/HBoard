@@ -24,4 +24,6 @@ dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("com.google.code.gson:gson:2.11.0")
     testImplementation("junit:junit:4.13.2")
+    // Use the platform-compatible org.json API in local JVM tests as well as on Android.
+    testImplementation("org.json:json:20240303")
 }
