@@ -7,6 +7,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.HorizontalScrollView
+import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
@@ -26,10 +27,11 @@ class HBoardInputMethodService : InputMethodService() {
     private var layout: KeyboardLayout? = null
     private var layoutId = "myanmar_basic"
     private var shifted = false
+    private var symbolsMode = false
     private var popupWindow: PopupWindow? = null
 
     override fun onCreateInputView(): View {
-        layout = loadLayout(layoutId)
+        layout = loadLayout(activeLayoutAsset())
         return buildKeyboard(layout!!)
     }
 
@@ -37,6 +39,7 @@ class HBoardInputMethodService : InputMethodService() {
         super.onStartInput(attribute, restarting)
         composer.reset()
         shifted = false
+        symbolsMode = false
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -118,7 +121,7 @@ class HBoardInputMethodService : InputMethodService() {
                     }
                     setOnClickListener {
                         showTapPreview(key, this)
-                        dispatchKey(key)
+                        dispatchKey(key, this)
                     }
                     setOnLongClickListener {
                         if (key.popup.isEmpty()) false else {
@@ -167,7 +170,7 @@ class HBoardInputMethodService : InputMethodService() {
             }
         }
 
-    private fun dispatchKey(key: KeyboardKey) {
+    private fun dispatchKey(key: KeyboardKey, anchor: View? = null) {
         when (key.action) {
             KeyAction.INPUT -> {
                 val activeLayout = layout
@@ -203,10 +206,23 @@ class HBoardInputMethodService : InputMethodService() {
                 dismissKeyPopup()
                 finishComposition()
                 layoutId = if (layoutId == "myanmar_basic") "english_qwerty" else "myanmar_basic"
-                layout = loadLayout(layoutId)
+                symbolsMode = false
                 shifted = false
                 refreshKeyboard()
             }
+            KeyAction.SYMBOL_SWITCH -> {
+                finishComposition()
+                symbolsMode = true
+                shifted = false
+                refreshKeyboard()
+            }
+            KeyAction.ALPHA_SWITCH -> {
+                finishComposition()
+                symbolsMode = false
+                shifted = false
+                refreshKeyboard()
+            }
+            KeyAction.EMOJI -> showEmojiPanel()
         }
     }
 
@@ -446,9 +462,75 @@ class HBoardInputMethodService : InputMethodService() {
         }
     }
 
+    private fun activeLayoutAsset(): String = when {
+        symbolsMode && layoutId == "myanmar_basic" -> "myanmar_symbols"
+        symbolsMode -> "english_symbols"
+        else -> layoutId
+    }
+
     private fun refreshKeyboard() {
-        layout = loadLayout(layoutId)
+        layout = loadLayout(activeLayoutAsset())
         setInputView(buildKeyboard(layout!!))
+    }
+
+    private fun showEmojiPanel() {
+        dismissKeyPopup()
+        finishComposition()
+        val decor = window?.window?.decorView ?: return
+        val frame = Rect()
+        decor.getWindowVisibleDisplayFrame(frame)
+        val emojis = listOf(
+            "😀", "😁", "😂", "🤣", "😊", "😍",
+            "🥰", "😘", "😎", "😭", "😡", "🤔",
+            "👍", "👎", "👏", "🙏", "❤️", "💔",
+            "🔥", "🎉", "🌹", "✨", "💯", "🐱"
+        )
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(6), dp(6), dp(6), dp(6))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xFF334155.toInt(), 0xFF111827.toInt())
+            ).apply {
+                cornerRadius = dp(16).toFloat()
+                setStroke(dp(1), 0x55FFFFFF)
+            }
+            elevation = dp(12).toFloat()
+        }
+        emojis.chunked(6).forEach { group ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            group.forEach { emoji ->
+                val item = TextView(this).apply {
+                    text = emoji
+                    textSize = 27f
+                    gravity = Gravity.CENTER
+                    setOnClickListener {
+                        currentInputConnection?.commitText(emoji, 1)
+                        dismissKeyPopup()
+                    }
+                }
+                row.addView(item, LinearLayout.LayoutParams(0, dp(43), 1f))
+            }
+            panel.addView(row, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(43)
+            ))
+        }
+        val popupWidth = (frame.width() - dp(20)).coerceAtMost(dp(370)).coerceAtLeast(dp(240))
+        val popupHeight = dp(184)
+        val popup = PopupWindow(panel, popupWidth, popupHeight, true).apply {
+            isOutsideTouchable = true
+            isTouchable = true
+            elevation = dp(12).toFloat()
+            setBackgroundDrawable(
+                GradientDrawable().apply {
+                    setColor(0xFF1E293B.toInt())
+                    cornerRadius = dp(16).toFloat()
+                }
+            )
+        }
+        popupWindow = popup
+        popup.setOnDismissListener { if (popupWindow === popup) popupWindow = null }
+        popup.showAtLocation(decor, Gravity.TOP or Gravity.CENTER_HORIZONTAL, 0, frame.top + dp(10))
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
