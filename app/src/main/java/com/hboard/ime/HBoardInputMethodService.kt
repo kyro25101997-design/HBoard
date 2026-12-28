@@ -41,6 +41,14 @@ class HBoardInputMethodService : InputMethodService() {
         symbolsMode = false
     }
 
+    override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
+        super.onStartInputView(info, restarting)
+        if (symbolsMode) {
+            symbolsMode = false
+            refreshKeyboard()
+        }
+    }
+
     override fun onFinishInputView(finishingInput: Boolean) {
         dismissKeyPopup()
         finishComposition()
@@ -120,7 +128,7 @@ class HBoardInputMethodService : InputMethodService() {
                     }
                     setOnClickListener {
                         showTapPreview(key, this)
-                        dispatchKey(key, this)
+                        dispatchKey(key)
                     }
                     setOnLongClickListener {
                         if (key.popup.isEmpty()) false else {
