@@ -6,6 +6,9 @@ import org.junit.Test
 class UnicodeNormalizerTest {
     @Test fun reordersMedialBeforeE() { assertEquals("ကျေ", UnicodeNormalizer.normalize("ကေျ")) }
     @Test fun reordersVowelsAndTones() { assertEquals("ကိ့း", UnicodeNormalizer.normalize("ကး့ိ")) }
+    @Test fun movesPreBaseMedialAndEAfterBase() {
+        assertEquals("ကျေ", UnicodeNormalizer.normalize("ေျက"))
+    }
     @Test fun preservesStackedConsonants() { assertEquals("က္က", UnicodeNormalizer.normalize("က္က")) }
     @Test fun preservesKinziPrefix() { assertEquals("င်္က", UnicodeNormalizer.normalize("င်္က")) }
     @Test fun removesAdjacentRepeatedMarks() { assertEquals("ကိ", UnicodeNormalizer.normalize("ကိိ")) }
