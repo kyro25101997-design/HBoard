@@ -10,6 +10,8 @@
           "id": "ka",
           "label": "က",
           "output": "က",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "က",
             "ကျ",
@@ -22,6 +24,8 @@
           "id": "kha",
           "label": "ခ",
           "output": "ခ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ခ",
             "ချ",
@@ -34,6 +38,8 @@
           "id": "ga",
           "label": "ဂ",
           "output": "ဂ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ဂ",
             "ဂျ",
@@ -43,21 +49,11 @@
           ]
         },
         {
-          "id": "gha",
-          "label": "ဃ",
-          "output": "ဃ",
-          "popup": [
-            "ဃ",
-            "ဃျ",
-            "ဃြ",
-            "ဃွ",
-            "ဃှ"
-          ]
-        },
-        {
           "id": "nga",
           "label": "င",
           "output": "င",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "င",
             "ငျ",
@@ -70,6 +66,8 @@
           "id": "ca",
           "label": "စ",
           "output": "စ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "စ",
             "စျ",
@@ -82,6 +80,8 @@
           "id": "cha",
           "label": "ဆ",
           "output": "ဆ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ဆ",
             "ဆျ",
@@ -94,24 +94,14 @@
           "id": "ja",
           "label": "ဇ",
           "output": "ဇ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ဇ",
             "ဇျ",
             "ဇြ",
             "ဇွ",
             "ဇှ"
-          ]
-        },
-        {
-          "id": "jha",
-          "label": "ဈ",
-          "output": "ဈ",
-          "popup": [
-            "ဈ",
-            "ဈျ",
-            "ဈြ",
-            "ဈွ",
-            "ဈှ"
           ]
         }
       ]
@@ -120,21 +110,11 @@
       "weight": 1,
       "keys": [
         {
-          "id": "nya_small",
-          "label": "ဉ",
-          "output": "ဉ",
-          "popup": [
-            "ဉ",
-            "ဉျ",
-            "ဉြ",
-            "ဉွ",
-            "ဉှ"
-          ]
-        },
-        {
           "id": "nya",
           "label": "ည",
           "output": "ည",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ည",
             "ညျ",
@@ -144,69 +124,11 @@
           ]
         },
         {
-          "id": "tta",
-          "label": "ဋ",
-          "output": "ဋ",
-          "popup": [
-            "ဋ",
-            "ဋျ",
-            "ဋြ",
-            "ဋွ",
-            "ဋှ"
-          ]
-        },
-        {
-          "id": "ttha",
-          "label": "ဌ",
-          "output": "ဌ",
-          "popup": [
-            "ဌ",
-            "ဌျ",
-            "ဌြ",
-            "ဌွ",
-            "ဌှ"
-          ]
-        },
-        {
-          "id": "dda",
-          "label": "ဍ",
-          "output": "ဍ",
-          "popup": [
-            "ဍ",
-            "ဍျ",
-            "ဍြ",
-            "ဍွ",
-            "ဍှ"
-          ]
-        },
-        {
-          "id": "ddha",
-          "label": "ဎ",
-          "output": "ဎ",
-          "popup": [
-            "ဎ",
-            "ဎျ",
-            "ဎြ",
-            "ဎွ",
-            "ဎှ"
-          ]
-        },
-        {
-          "id": "nna",
-          "label": "ဏ",
-          "output": "ဏ",
-          "popup": [
-            "ဏ",
-            "ဏျ",
-            "ဏြ",
-            "ဏွ",
-            "ဏှ"
-          ]
-        },
-        {
           "id": "ta",
           "label": "တ",
           "output": "တ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "တ",
             "တျ",
@@ -219,6 +141,8 @@
           "id": "tha",
           "label": "ထ",
           "output": "ထ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ထ",
             "ထျ",
@@ -226,16 +150,13 @@
             "ထွ",
             "ထှ"
           ]
-        }
-      ]
-    },
-    {
-      "weight": 1,
-      "keys": [
+        },
         {
           "id": "da",
           "label": "ဒ",
           "output": "ဒ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ဒ",
             "ဒျ",
@@ -245,21 +166,11 @@
           ]
         },
         {
-          "id": "dha",
-          "label": "ဓ",
-          "output": "ဓ",
-          "popup": [
-            "ဓ",
-            "ဓျ",
-            "ဓြ",
-            "ဓွ",
-            "ဓှ"
-          ]
-        },
-        {
           "id": "na",
           "label": "န",
           "output": "န",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "န",
             "နျ",
@@ -272,6 +183,8 @@
           "id": "pa",
           "label": "ပ",
           "output": "ပ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ပ",
             "ပျ",
@@ -284,6 +197,8 @@
           "id": "pha",
           "label": "ဖ",
           "output": "ဖ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ဖ",
             "ဖျ",
@@ -291,11 +206,18 @@
             "ဖွ",
             "ဖှ"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
         {
           "id": "ba",
           "label": "ဗ",
           "output": "ဗ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ဗ",
             "ဗျ",
@@ -308,6 +230,8 @@
           "id": "bha",
           "label": "ဘ",
           "output": "ဘ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ဘ",
             "ဘျ",
@@ -320,6 +244,8 @@
           "id": "ma",
           "label": "မ",
           "output": "မ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "မ",
             "မျ",
@@ -327,16 +253,13 @@
             "မွ",
             "မှ"
           ]
-        }
-      ]
-    },
-    {
-      "weight": 1,
-      "keys": [
+        },
         {
           "id": "ya",
           "label": "ယ",
           "output": "ယ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ယ",
             "ယျ",
@@ -349,6 +272,8 @@
           "id": "ra",
           "label": "ရ",
           "output": "ရ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "ရ",
             "ရျ",
@@ -361,6 +286,8 @@
           "id": "la",
           "label": "လ",
           "output": "လ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "လ",
             "လျ",
@@ -370,57 +297,11 @@
           ]
         },
         {
-          "id": "wa",
-          "label": "ဝ",
-          "output": "ဝ",
-          "popup": [
-            "ဝ",
-            "ဝျ",
-            "ဝြ",
-            "ဝွ",
-            "ဝှ"
-          ]
-        },
-        {
-          "id": "sa",
-          "label": "သ",
-          "output": "သ",
-          "popup": [
-            "သ",
-            "သျ",
-            "သြ",
-            "သွ",
-            "သှ"
-          ]
-        },
-        {
-          "id": "ha",
-          "label": "ဟ",
-          "output": "ဟ",
-          "popup": [
-            "ဟ",
-            "ဟျ",
-            "ဟြ",
-            "ဟွ",
-            "ဟှ"
-          ]
-        },
-        {
-          "id": "lla",
-          "label": "ဠ",
-          "output": "ဠ",
-          "popup": [
-            "ဠ",
-            "ဠျ",
-            "ဠြ",
-            "ဠွ",
-            "ဠှ"
-          ]
-        },
-        {
           "id": "a",
           "label": "အ",
           "output": "အ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
             "အ",
             "အျ",
@@ -438,72 +319,314 @@
           "id": "vowel_e",
           "label": "ေ",
           "output": "ေ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ေ",
-            "ဲ"
+            "ေ"
           ]
         },
         {
           "id": "vowel_i",
           "label": "ိ",
           "output": "ိ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ိ",
-            "ီ"
+            "ိ"
           ]
         },
         {
           "id": "vowel_ii",
           "label": "ီ",
           "output": "ီ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ီ",
-            "ိ"
+            "ီ"
           ]
         },
         {
           "id": "vowel_u",
           "label": "ု",
           "output": "ု",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ု",
-            "ူ"
+            "ု"
           ]
         },
         {
           "id": "vowel_uu",
           "label": "ူ",
           "output": "ူ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ူ",
-            "ု"
+            "ူ"
           ]
         },
         {
           "id": "vowel_ai",
           "label": "ဲ",
           "output": "ဲ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ဲ",
-            "ေ"
+            "ဲ"
           ]
         },
         {
           "id": "vowel_aa",
           "label": "ာ",
           "output": "ာ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ာ",
-            "ါ"
+            "ာ"
           ]
         },
         {
           "id": "vowel_tall_aa",
           "label": "ါ",
           "output": "ါ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ါ",
-            "ာ"
+            "ါ"
+          ]
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "shift",
+          "label": "⇧",
+          "output": "",
+          "action": "SHIFT",
+          "weight": 1.25
+        },
+        {
+          "id": "switch",
+          "label": "EN / MY",
+          "output": "",
+          "action": "MODE_SWITCH",
+          "weight": 1.4
+        },
+        {
+          "id": "space",
+          "label": "space",
+          "output": " ",
+          "action": "SPACE",
+          "weight": 4.2
+        },
+        {
+          "id": "backspace",
+          "label": "⌫",
+          "output": "",
+          "action": "BACKSPACE",
+          "weight": 1.25
+        },
+        {
+          "id": "enter",
+          "label": "↵",
+          "output": "",
+          "action": "ENTER",
+          "weight": 1.25
+        }
+      ]
+    }
+  ],
+  "shiftRows": [
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "gha",
+          "label": "ဃ",
+          "output": "ဃ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဃ",
+            "ဃျ",
+            "ဃြ",
+            "ဃွ",
+            "ဃှ"
+          ]
+        },
+        {
+          "id": "jha",
+          "label": "ဈ",
+          "output": "ဈ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဈ",
+            "ဈျ",
+            "ဈြ",
+            "ဈွ",
+            "ဈှ"
+          ]
+        },
+        {
+          "id": "nya_small",
+          "label": "ဉ",
+          "output": "ဉ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဉ",
+            "ဉျ",
+            "ဉြ",
+            "ဉွ",
+            "ဉှ"
+          ]
+        },
+        {
+          "id": "tta",
+          "label": "ဋ",
+          "output": "ဋ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဋ",
+            "ဋျ",
+            "ဋြ",
+            "ဋွ",
+            "ဋှ"
+          ]
+        },
+        {
+          "id": "ttha",
+          "label": "ဌ",
+          "output": "ဌ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဌ",
+            "ဌျ",
+            "ဌြ",
+            "ဌွ",
+            "ဌှ"
+          ]
+        },
+        {
+          "id": "dda",
+          "label": "ဍ",
+          "output": "ဍ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဍ",
+            "ဍျ",
+            "ဍြ",
+            "ဍွ",
+            "ဍှ"
+          ]
+        },
+        {
+          "id": "ddha",
+          "label": "ဎ",
+          "output": "ဎ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဎ",
+            "ဎျ",
+            "ဎြ",
+            "ဎွ",
+            "ဎှ"
+          ]
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "nna",
+          "label": "ဏ",
+          "output": "ဏ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဏ",
+            "ဏျ",
+            "ဏြ",
+            "ဏွ",
+            "ဏှ"
+          ]
+        },
+        {
+          "id": "dha",
+          "label": "ဓ",
+          "output": "ဓ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဓ",
+            "ဓျ",
+            "ဓြ",
+            "ဓွ",
+            "ဓှ"
+          ]
+        },
+        {
+          "id": "wa",
+          "label": "ဝ",
+          "output": "ဝ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဝ",
+            "ဝျ",
+            "ဝြ",
+            "ဝွ",
+            "ဝှ"
+          ]
+        },
+        {
+          "id": "sa",
+          "label": "သ",
+          "output": "သ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "သ",
+            "သျ",
+            "သြ",
+            "သွ",
+            "သှ"
+          ]
+        },
+        {
+          "id": "ha",
+          "label": "ဟ",
+          "output": "ဟ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဟ",
+            "ဟျ",
+            "ဟြ",
+            "ဟွ",
+            "ဟှ"
+          ]
+        },
+        {
+          "id": "lla",
+          "label": "ဠ",
+          "output": "ဠ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဠ",
+            "ဠျ",
+            "ဠြ",
+            "ဠွ",
+            "ဠှ"
           ]
         }
       ]
@@ -515,92 +638,90 @@
           "id": "medial_ya",
           "label": "ျ",
           "output": "ျ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ျ",
-            "ြ",
-            "ွ",
-            "ှ"
+            "ျ"
           ]
         },
         {
           "id": "medial_ra",
           "label": "ြ",
           "output": "ြ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ြ",
-            "ျ",
-            "ွ",
-            "ှ"
+            "ြ"
           ]
         },
         {
           "id": "medial_wa",
           "label": "ွ",
           "output": "ွ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ွ",
-            "ျ",
-            "ြ",
-            "ှ"
+            "ွ"
           ]
         },
         {
           "id": "medial_ha",
           "label": "ှ",
           "output": "ှ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ှ",
-            "ျ",
-            "ြ",
-            "ွ"
+            "ှ"
           ]
         },
         {
           "id": "virama",
           "label": "္",
           "output": "္",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "္",
-            "က္က",
-            "စ္စ",
-            "န္တ"
+            "္"
           ]
         },
         {
           "id": "asat",
           "label": "်",
           "output": "်",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "်",
-            "့",
-            "း"
+            "်"
           ]
         },
         {
           "id": "anusvara",
           "label": "ံ",
           "output": "ံ",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "ံ",
-            "မ်"
+            "ံ"
           ]
         },
         {
           "id": "dot_below",
           "label": "့",
           "output": "့",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "့",
-            "်"
+            "့"
           ]
         },
         {
           "id": "visarga",
           "label": "း",
           "output": "း",
+          "action": "INPUT",
+          "weight": 1,
           "popup": [
-            "း",
-            "့"
+            "း"
           ]
         }
       ]
@@ -609,27 +730,122 @@
       "weight": 1,
       "keys": [
         {
+          "id": "vowel_e",
+          "label": "ေ",
+          "output": "ေ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ေ"
+          ]
+        },
+        {
+          "id": "vowel_i",
+          "label": "ိ",
+          "output": "ိ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ိ"
+          ]
+        },
+        {
+          "id": "vowel_ii",
+          "label": "ီ",
+          "output": "ီ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ီ"
+          ]
+        },
+        {
+          "id": "vowel_u",
+          "label": "ု",
+          "output": "ု",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ု"
+          ]
+        },
+        {
+          "id": "vowel_uu",
+          "label": "ူ",
+          "output": "ူ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ူ"
+          ]
+        },
+        {
+          "id": "vowel_ai",
+          "label": "ဲ",
+          "output": "ဲ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဲ"
+          ]
+        },
+        {
+          "id": "vowel_aa",
+          "label": "ာ",
+          "output": "ာ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ာ"
+          ]
+        },
+        {
+          "id": "vowel_tall_aa",
+          "label": "ါ",
+          "output": "ါ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ါ"
+          ]
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "shift",
+          "label": "⇧",
+          "output": "",
+          "action": "SHIFT",
+          "weight": 1.25
+        },
+        {
           "id": "switch",
           "label": "EN / MY",
+          "output": "",
           "action": "MODE_SWITCH",
-          "weight": 1.25
+          "weight": 1.4
         },
         {
           "id": "space",
           "label": "space",
           "output": " ",
           "action": "SPACE",
-          "weight": 4.5
+          "weight": 4.2
         },
         {
           "id": "backspace",
           "label": "⌫",
+          "output": "",
           "action": "BACKSPACE",
           "weight": 1.25
         },
         {
           "id": "enter",
           "label": "↵",
+          "output": "",
           "action": "ENTER",
           "weight": 1.25
         }
