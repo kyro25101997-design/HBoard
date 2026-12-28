@@ -730,83 +730,103 @@
       "weight": 1,
       "keys": [
         {
-          "id": "vowel_e",
-          "label": "ေ",
-          "output": "ေ",
-          "action": "INPUT",
-          "weight": 1,
-          "popup": [
-            "ေ"
-          ]
-        },
-        {
           "id": "vowel_i",
-          "label": "ိ",
-          "output": "ိ",
+          "label": "ဣ",
+          "output": "ဣ",
           "action": "INPUT",
           "weight": 1,
           "popup": [
-            "ိ"
+            "ဣ"
           ]
         },
         {
           "id": "vowel_ii",
-          "label": "ီ",
-          "output": "ီ",
+          "label": "၎င်း",
+          "output": "၎င်း",
           "action": "INPUT",
           "weight": 1,
           "popup": [
-            "ီ"
+            "၎င်း"
           ]
         },
         {
           "id": "vowel_u",
-          "label": "ု",
-          "output": "ု",
+          "label": "ဩ",
+          "output": "ဩ",
           "action": "INPUT",
           "weight": 1,
           "popup": [
-            "ု"
+            "ဩ"
           ]
         },
         {
           "id": "vowel_uu",
-          "label": "ူ",
-          "output": "ူ",
+          "label": "ဪ",
+          "output": "ဪ",
           "action": "INPUT",
           "weight": 1,
           "popup": [
-            "ူ"
+            "ဪ"
           ]
         },
         {
           "id": "vowel_ai",
-          "label": "ဲ",
-          "output": "ဲ",
+          "label": "ဿ",
+          "output": "ဿ",
           "action": "INPUT",
           "weight": 1,
           "popup": [
-            "ဲ"
+            "ဿ"
           ]
         },
         {
           "id": "vowel_aa",
-          "label": "ာ",
-          "output": "ာ",
+          "label": "၏",
+          "output": "၏",
           "action": "INPUT",
           "weight": 1,
           "popup": [
-            "ာ"
+            "၏"
           ]
         },
         {
           "id": "vowel_tall_aa",
-          "label": "ါ",
-          "output": "ါ",
+          "label": "ဏ္ဍ",
+          "output": "ဏ္ဍ",
           "action": "INPUT",
           "weight": 1,
           "popup": [
-            "ါ"
+            "ဏ္ဍ"
+          ]
+        },
+        {
+          "id": "vowel_e_alt",
+          "label": "ဤ",
+          "output": "ဤ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဤ"
+          ]
+        },
+        {
+          "id": "vowel_at",
+          "label": "၌",
+          "output": "၌",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "၌"
+          ]
+        },
+        {
+          "id": "vowel_yet",
+          "label": "၍",
+          "output": "၍",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "၍"
           ]
         }
       ]
