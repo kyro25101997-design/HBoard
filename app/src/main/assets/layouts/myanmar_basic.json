@@ -18,9 +18,16 @@
       {"id":"nya","label":"ည","output":"ည"}
     ]},
     {"weight":1.0,"keys":[
-      {"id":"shift","label":"⇧","action":"SHIFT","weight":1.4},
-      {"id":"space","label":"space","output":" ","action":"SPACE","weight":3.0},
-      {"id":"backspace","label":"⌫","action":"BACKSPACE","weight":1.4}
+      {"id":"shift","label":"⇧","action":"SHIFT","weight":1.3},
+      {"id":"ya","label":"ျ","output":"ျ"},
+      {"id":"ra","label":"ြ","output":"ြ"},
+      {"id":"wa","label":"ွ","output":"ွ"},
+      {"id":"backspace","label":"⌫","action":"BACKSPACE","weight":1.3}
+    ]},
+    {"weight":1.0,"keys":[
+      {"id":"switch","label":"EN / MY","action":"MODE_SWITCH","weight":1.8},
+      {"id":"space","label":"space","output":" ","action":"SPACE","weight":3.8},
+      {"id":"enter","label":"↵","action":"ENTER","weight":1.4}
     ]}
   ]
 }

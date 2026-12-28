@@ -1,9 +1,8 @@
 package com.hboard.unicode
 
 /**
- * Buffers one composing syllable. The active buffer is never normalized,
- * which avoids moving the cursor or dropping marks during live IME input.
- * Normalization happens only when finish() commits the syllable.
+ * Buffers composing text without reordering it during live input. Canonical
+ * ordering is applied only when the composition is committed.
  */
 class MyanmarSyllableComposer(
     private val normalizer: MyanmarUnicodeNormalizer = MyanmarUnicodeNormalizer()
@@ -20,7 +19,6 @@ class MyanmarSyllableComposer(
     fun type(text: String): List<Event> {
         if (text.isEmpty()) return emptyList()
         val events = ArrayList<Event>()
-
         text.codePoints().forEach { codePoint ->
             val value = String(Character.toChars(codePoint))
             if (isBoundary(codePoint)) {
@@ -32,6 +30,14 @@ class MyanmarSyllableComposer(
             }
         }
         return events
+    }
+
+    /** Removes one Unicode code point from the active composing buffer. */
+    fun backspace(): String? {
+        if (buffer.isEmpty()) return null
+        val start = buffer.offsetByCodePoints(buffer.length, -1)
+        buffer.delete(start, buffer.length)
+        return buffer.toString()
     }
 
     fun finish(): List<Event> {
@@ -47,7 +53,7 @@ class MyanmarSyllableComposer(
 
     private fun isBoundary(codePoint: Int): Boolean {
         if (Character.isWhitespace(codePoint)) return true
-        if (codePoint == 0x104A || codePoint == 0x104B) return true // ၊ ॥
+        if (codePoint == 0x104A || codePoint == 0x104B) return true
         return when (Character.getType(codePoint)) {
             Character.CONNECTOR_PUNCTUATION.toInt(),
             Character.DASH_PUNCTUATION.toInt(),
