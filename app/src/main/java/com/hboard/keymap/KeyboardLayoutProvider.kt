@@ -49,7 +49,8 @@ class KeyboardLayoutProvider(private val context: Context?) {
                 key.commitText?.let { require(normalizeMyanmar(it) == it) { "Non-normalized commitText for ${key.id}" } }
                 key.longPressPopup.forEach { option ->
                     require(option.label.isNotEmpty() && option.commitText.isNotEmpty())
-                    require(normalizeMyanmar(option.commitText) == option.commitText) { "Non-normalized popup text" }
+                    require(normalizeMyanmar(option.label) == option.label) { "Non-normalized popup label" }
+                    require(normalizeMyanmar(option.commitText) == option.commitText) { "Non-normalized popup commitText" }
                 }
             }
         }

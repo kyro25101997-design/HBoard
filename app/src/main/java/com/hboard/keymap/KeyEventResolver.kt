@@ -31,6 +31,7 @@ class KeyEventResolver(private val doubleTapWindowMs: Long = 300L) {
             KeyType.CHARACTER, KeyType.COMBINING_MARK -> {
                 val output = key.outputText
                 if (layer == KeyLayer.SHIFT && key.type == KeyType.CHARACTER) layer = KeyLayer.NORMAL
+                lastShiftTap = Long.MIN_VALUE
                 KeyResolution.Commit(output)
             }
         }
