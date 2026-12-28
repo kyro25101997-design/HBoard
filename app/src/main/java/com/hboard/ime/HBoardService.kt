@@ -7,67 +7,91 @@ import android.view.inputmethod.InputConnection
 import com.hboard.core.*
 import com.hboard.engine.myanmar.SyllableComposer
 import com.hboard.engine.myanmar.UnicodeNormalizer
+import com.hboard.keymap.*
+import com.hboard.ui.KeyboardLayoutProvider
 import com.hboard.ui.KeyboardView
 
 class HBoardService : InputMethodService() {
     private val state = InputStateController()
     private val composer = SyllableComposer()
+    private val resolver = KeyEventResolver()
+    private lateinit var layouts: KeyboardLayoutProvider
+    private lateinit var activeLayout: LayoutDefinition
+    private var keyboard: KeyboardView? = null
 
-    override fun onCreateInputView(): View = KeyboardView(this) { handleKey(it) }
+    override fun onCreateInputView(): View {
+        layouts = KeyboardLayoutProvider(this)
+        activeLayout = layouts.loadDefault()
+        return KeyboardView(this, activeLayout) { handleKey(it) }.also { keyboard = it }
+    }
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
         state.updateEditor(attribute)
         composer.clear()
+        resolver.resetShift()
+        keyboard?.showLayer(KeyLayer.NORMAL)
     }
 
     override fun onUpdateSelection(os: Int, oe: Int, ns: Int, ne: Int, cs: Int, ce: Int) {
         super.onUpdateSelection(os, oe, ns, ne, cs, ce)
-        if (composer.composing.isNotEmpty() &&
-            (cs < 0 || ce < 0 || ns < cs || ne > ce)) {
+        if (composer.composing.isNotEmpty() && (cs < 0 || ce < 0 || ns < cs || ne > ce)) {
             composer.clear()
             state.clearComposing()
         }
     }
 
-    private fun handleKey(key: String) {
+    private fun handleKey(key: KeySpec) {
         val ic = currentInputConnection ?: return
-        when (key) {
-            "Space" -> { flush(ic); ic.commitText(" ", 1) }
-            "Shift" -> Unit
-            "Voice" -> flush(ic)
-            "Backspace" -> {
-                if (composer.composing.isNotEmpty()) {
-                    val remaining = composer.deleteClusterOrChar()
-                    if (remaining.isEmpty()) {
-                        ic.setComposingText("", 1)
-                        ic.finishComposingText()
-                        state.clearComposing()
-                    } else {
-                        state.setComposing(remaining)
-                        ic.setComposingText(remaining, 1)
-                    }
-                } else deletePreviousCluster(ic)
+        when (val result = resolver.tap(key, editorInfo = currentInputEditorInfo)) {
+            is KeyResolution.Commit -> commitKeyText(result.text, ic)
+            is KeyResolution.EditorAction -> { flush(ic); ic.performEditorAction(result.actionId) }
+            is KeyResolution.Action -> when (result.type) {
+                KeyType.BACKSPACE -> backspace(ic)
+                KeyType.SPACE -> { flush(ic); ic.commitText(" ", 1) }
+                KeyType.MODE_SWITCH -> switchLayout(if (activeLayout.layoutId == "symbols_1") layouts.loadDefault() else layouts.loadSymbols(), ic)
+                KeyType.LANG_SWITCH -> switchLayout(if (activeLayout.language == "en_US") layouts.loadDefault() else layouts.loadEnglishQwerty(), ic)
+                KeyType.PANEL_TOGGLE -> flush(ic)
+                else -> Unit
             }
-            "Enter" -> {
-                flush(ic)
-                val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: 0
-                if (action != 0) ic.performEditorAction(action) else ic.commitText("\n", 1)
-            }
-            "မြန်မာ" -> { flush(ic); state.setMode(InputMode.MYANMAR_UNICODE) }
-            "EN" -> { flush(ic); state.setMode(InputMode.ENGLISH) }
-            "?123" -> { flush(ic); state.setMode(InputMode.SYMBOLS) }
-            else -> {
-                if (state.sensitiveField || state.mode != InputMode.MYANMAR_UNICODE) {
-                    flush(ic)
-                    ic.commitText(key, 1)
-                } else {
-                    val composing = composer.append(key)
-                    state.setComposing(composing)
-                    ic.setComposingText(composing, 1)
-                }
-            }
+            is KeyResolution.Repeat -> backspace(ic)
+            is KeyResolution.Popup -> Unit
+            KeyResolution.NoOp -> keyboard?.showLayer(resolver.layer)
         }
+        keyboard?.showLayer(resolver.layer)
+    }
+
+    private fun commitKeyText(text: String, ic: InputConnection) {
+        if (state.sensitiveField || activeLayout.language == "en_US" || activeLayout.language == "und" ||
+            state.mode != InputMode.MYANMAR_UNICODE) {
+            flush(ic)
+            ic.commitText(text, 1)
+        } else {
+            val composing = composer.append(text)
+            state.setComposing(composing)
+            ic.setComposingText(composing, 1)
+        }
+    }
+
+    private fun switchLayout(next: LayoutDefinition, ic: InputConnection) {
+        flush(ic)
+        activeLayout = next
+        state.setMode(if (next.language == "en_US") InputMode.ENGLISH else if (next.layoutId == "symbols_1") InputMode.SYMBOLS else InputMode.MYANMAR_UNICODE)
+        keyboard?.showLayout(next, resolver.layer)
+    }
+
+    private fun backspace(ic: InputConnection) {
+        if (composer.composing.isNotEmpty()) {
+            val remaining = composer.deleteClusterOrChar()
+            if (remaining.isEmpty()) {
+                ic.setComposingText("", 1)
+                ic.finishComposingText()
+                state.clearComposing()
+            } else {
+                state.setComposing(remaining)
+                ic.setComposingText(remaining, 1)
+            }
+        } else deletePreviousCluster(ic)
     }
 
     private fun deletePreviousCluster(ic: InputConnection) {
@@ -108,7 +132,6 @@ class HBoardService : InputMethodService() {
         val normalized = UnicodeNormalizer.normalize(raw)
         composer.clear()
         state.clearComposing()
-        // commitText replaces the active composing span with the normalized text.
         ic.commitText(normalized, 1)
     }
 
