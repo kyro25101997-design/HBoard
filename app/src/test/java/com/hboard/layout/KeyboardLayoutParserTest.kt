@@ -33,6 +33,14 @@ class KeyboardLayoutParserTest {
         assertTrue(parser.parse(json).shiftRows.isEmpty())
     }
 
+    @Test fun parsesSymbolAndEmojiControlActions() {
+        val json = """{"schemaVersion":1,"id":"symbols","language":"en_US","rows":[{"keys":[{"id":"symbols","label":"?123","action":"SYMBOL_SWITCH"},{"id":"alpha","label":"ABC","action":"ALPHA_SWITCH"},{"id":"emoji","label":"😍","action":"EMOJI"}]}]}"""
+        val layout = parser.parse(json)
+        assertEquals(KeyAction.SYMBOL_SWITCH, layout.rows[0].keys[0].action)
+        assertEquals(KeyAction.ALPHA_SWITCH, layout.rows[0].keys[1].action)
+        assertEquals(KeyAction.EMOJI, layout.rows[0].keys[2].action)
+    }
+
     @Test fun rejectsDuplicatePopupChoices() {
         val json = """{"schemaVersion":1,"id":"my","language":"my_MM","rows":[{"keys":[{"id":"ka","label":"က","popup":["က","က"]}]}]}"""
         assertThrows(IllegalArgumentException::class.java) { parser.parse(json) }
