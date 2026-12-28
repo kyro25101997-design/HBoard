@@ -5,4 +5,8 @@ android {
  compileOptions { sourceCompatibility=JavaVersion.VERSION_17; targetCompatibility=JavaVersion.VERSION_17 }
  kotlinOptions { jvmTarget="17" }
 }
-dependencies {\n    implementation("com.google.myanmartools:myanmar-tools:1.1.3")\n    testImplementation("junit:junit:4.13.2")\n}
+dependencies {
+    implementation("com.google.myanmartools:myanmar-tools:1.1.3")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+}

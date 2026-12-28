@@ -19,6 +19,7 @@ class KeyboardView(
     private val onKey: (KeySpec) -> Unit
 ) : LinearLayout(context) {
     private var activeLayer: KeyLayer = KeyLayer.NORMAL
+    private val themeManager = KeyboardThemeManager()
 
     init {
         orientation = VERTICAL
@@ -52,9 +53,10 @@ class KeyboardView(
                     isAllCaps = false
                     textSize = 14f
                     typeface = Typeface.DEFAULT
-                    setTextColor(Color.WHITE)
+                    val palette = themeManager.palette(resources.configuration.uiMode)
+                    setTextColor(palette.foreground)
                     isEnabled = key.visualRole != KeyVisualRole.DISABLED
-                    setBackgroundColor(colorFor(key.visualRole))
+                    setBackgroundColor(themeManager.colorFor(key.visualRole, palette))
                     setOnClickListener { onKey(key) }
                     setOnLongClickListener {
                         if (key.longPressPopup.isNotEmpty()) {
@@ -78,11 +80,4 @@ class KeyboardView(
         }
     }
 
-    private fun colorFor(role: KeyVisualRole): Int = when (role) {
-        KeyVisualRole.KEY -> Color.rgb(48, 57, 68)
-        KeyVisualRole.ACTION -> Color.rgb(36, 44, 54)
-        KeyVisualRole.ACCENT -> Color.rgb(48, 112, 210)
-        KeyVisualRole.SPACE -> Color.rgb(42, 50, 61)
-        KeyVisualRole.DISABLED -> Color.rgb(28, 32, 38)
-    }
 }

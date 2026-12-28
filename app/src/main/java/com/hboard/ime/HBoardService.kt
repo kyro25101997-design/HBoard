@@ -25,7 +25,17 @@ class HBoardService : InputMethodService() {
         return KeyboardView(this, activeLayout) { handleKey(it) }.also { keyboard = it }
     }
 
-    override fun onComputeInsets(outInsets: Insets) {\n        super.onComputeInsets(outInsets)\n        val view = keyboard ?: return\n        val location = IntArray(2)\n        view.getLocationInWindow(location)\n        val top = location[1].coerceAtLeast(0)\n        outInsets.contentTopInsets = top\n        outInsets.visibleTopInsets = top\n    }\n\n    override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
+    override fun onComputeInsets(outInsets: Insets) {
+        super.onComputeInsets(outInsets)
+        val view = keyboard ?: return
+        val location = IntArray(2)
+        view.getLocationInWindow(location)
+        val top = location[1].coerceAtLeast(0)
+        outInsets.contentTopInsets = top
+        outInsets.visibleTopInsets = top
+    }
+
+    override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
         state.updateEditor(attribute)
         composer.clear()
