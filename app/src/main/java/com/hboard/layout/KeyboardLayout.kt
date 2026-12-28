@@ -6,7 +6,8 @@ data class KeyboardLayout(
     val schemaVersion: Int,
     val id: String,
     val language: String,
-    val rows: List<KeyboardRow>
+    val rows: List<KeyboardRow>,
+    val shiftRows: List<KeyboardRow> = emptyList()
 )
 data class KeyboardRow(val weight: Float = 1f, val keys: List<KeyboardKey>)
 data class KeyboardKey(
