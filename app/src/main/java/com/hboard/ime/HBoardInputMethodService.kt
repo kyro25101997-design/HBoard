@@ -7,7 +7,6 @@ import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.HorizontalScrollView
-import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
@@ -81,7 +80,7 @@ class HBoardInputMethodService : InputMethodService() {
                 val isShiftKeyActive = key.action == KeyAction.SHIFT && shifted
                 val keyView = TextView(this).apply {
                     text = if (isShiftKeyActive) "⇧" else shownLabel
-                    // Keep multi-code-point Myanmar labels readable in the ten-key Shift row.
+                    // Scale longer Myanmar labels so every key remains legible.
                     val labelCodePoints = shownLabel.codePointCount(0, shownLabel.length)
                     textSize = when {
                         isShiftKeyActive -> 15f
@@ -170,7 +169,7 @@ class HBoardInputMethodService : InputMethodService() {
             }
         }
 
-    private fun dispatchKey(key: KeyboardKey, anchor: View? = null) {
+    private fun dispatchKey(key: KeyboardKey) {
         when (key.action) {
             KeyAction.INPUT -> {
                 val activeLayout = layout
