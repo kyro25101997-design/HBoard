@@ -1,0 +1,9 @@
+{
+  "layoutId":"en_qwerty","language":"en_US","rowCount":4,
+  "rows":[
+    [{"id":"q","label":"q"},{"id":"w","label":"w"},{"id":"e","label":"e"},{"id":"r","label":"r"},{"id":"t","label":"t"},{"id":"y","label":"y"},{"id":"u","label":"u"},{"id":"i","label":"i"},{"id":"o","label":"o"},{"id":"p","label":"p"}],
+    [{"id":"a","label":"a"},{"id":"s","label":"s"},{"id":"d","label":"d"},{"id":"f","label":"f"},{"id":"g","label":"g"},{"id":"h","label":"h"},{"id":"j","label":"j"},{"id":"k","label":"k"},{"id":"l","label":"l"}],
+    [{"id":"shift","label":"Shift","type":"SHIFT","weight":1.5},{"id":"z","label":"z"},{"id":"x","label":"x"},{"id":"c","label":"c"},{"id":"v","label":"v"},{"id":"b","label":"b"},{"id":"n","label":"n"},{"id":"m","label":"m"},{"id":"backspace","label":"⌫","type":"BACKSPACE","isRepeatable":true,"weight":1.5}],
+    [{"id":"symbols","label":"?123","type":"MODE_SWITCH"},{"id":"lang","label":"MM","type":"LANG_SWITCH"},{"id":"space","label":"Space","type":"SPACE","weight":4},{"id":"period","label":".","commitText":"."},{"id":"enter","label":"Enter","type":"ENTER","visualRole":"ACCENT"}]
+  ]
+}

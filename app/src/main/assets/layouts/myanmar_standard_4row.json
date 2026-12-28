@@ -1,0 +1,51 @@
+{
+  "layoutId": "mm_standard_4row",
+  "language": "my_MM",
+  "rowCount": 4,
+  "rows": [
+    [
+      {"id":"mm_ka","label":"က","commitText":"က","weight":1,"longPressPopup":[{"label":"က္က","commitText":"က္က"},{"label":"ကျ","commitText":"ကျ"}]},
+      {"id":"mm_kha","label":"ခ","commitText":"ခ","weight":1},
+      {"id":"mm_ga","label":"ဂ","commitText":"ဂ","weight":1},
+      {"id":"mm_nga","label":"င","commitText":"င","weight":1},
+      {"id":"mm_sa","label":"စ","commitText":"စ","weight":1},
+      {"id":"mm_hsa","label":"ဆ","commitText":"ဆ","weight":1},
+      {"id":"mm_za","label":"ဇ","commitText":"ဇ","weight":1},
+      {"id":"mm_nya","label":"ည","commitText":"ည","weight":1},
+      {"id":"mm_ta","label":"တ","commitText":"တ","weight":1},
+      {"id":"mm_tha","label":"ထ","commitText":"ထ","weight":1},
+      {"id":"mm_na","label":"န","commitText":"န","weight":1}
+    ],
+    [
+      {"id":"mm_e","label":"ေ","commitText":"ေ","type":"COMBINING_MARK","weight":1,"longPressPopup":[{"label":"ဲ","commitText":"ဲ"},{"label":"ို","commitText":"ို"}]},
+      {"id":"mm_ya","label":"ျ","commitText":"ျ","type":"COMBINING_MARK","weight":1,"longPressPopup":[{"label":"ြ","commitText":"ြ"},{"label":"ွ","commitText":"ွ"},{"label":"ှ","commitText":"ှ"}]},
+      {"id":"mm_i","label":"ိ","commitText":"ိ","type":"COMBINING_MARK","weight":1},
+      {"id":"mm_asat","label":"်","commitText":"်","type":"COMBINING_MARK","weight":1},
+      {"id":"mm_aa","label":"ာ","commitText":"ာ","type":"COMBINING_MARK","weight":1},
+      {"id":"mm_dot","label":"့","commitText":"့","type":"COMBINING_MARK","weight":1},
+      {"id":"mm_ya2","label":"ြ","commitText":"ြ","type":"COMBINING_MARK","weight":1},
+      {"id":"mm_u","label":"ု","commitText":"ု","type":"COMBINING_MARK","weight":1},
+      {"id":"mm_uu","label":"ူ","commitText":"ူ","type":"COMBINING_MARK","weight":1},
+      {"id":"mm_visarga","label":"း","commitText":"း","type":"COMBINING_MARK","weight":1}
+    ],
+    [
+      {"id":"shift","label":"Shift","type":"SHIFT","weight":1.5,"isActionKey":true},
+      {"id":"mm_pa","label":"ပ","commitText":"ပ","weight":1},
+      {"id":"mm_pha","label":"ဖ","commitText":"ဖ","weight":1},
+      {"id":"mm_ba","label":"ဗ","commitText":"ဗ","weight":1},
+      {"id":"mm_ma","label":"မ","commitText":"မ","weight":1},
+      {"id":"mm_ya3","label":"ယ","commitText":"ယ","weight":1},
+      {"id":"mm_ra","label":"ရ","commitText":"ရ","weight":1},
+      {"id":"mm_la","label":"လ","commitText":"လ","weight":1},
+      {"id":"backspace","label":"⌫","type":"BACKSPACE","weight":1.5,"isRepeatable":true,"isActionKey":true}
+    ],
+    [
+      {"id":"language","label":"မြန်မာ","type":"LANG_SWITCH","weight":1.2,"isActionKey":true},
+      {"id":"symbols","label":"?123","type":"MODE_SWITCH","weight":1.1,"isActionKey":true},
+      {"id":"voice","label":"Voice","type":"PANEL_TOGGLE","weight":1.1,"isActionKey":true},
+      {"id":"space","label":"Space","type":"SPACE","weight":3.5,"isActionKey":true},
+      {"id":"period","label":".","commitText":".","weight":0.8},
+      {"id":"enter","label":"Enter","type":"ENTER","weight":1.3,"isActionKey":true,"visualRole":"ACCENT"}
+    ]
+  ]
+}
