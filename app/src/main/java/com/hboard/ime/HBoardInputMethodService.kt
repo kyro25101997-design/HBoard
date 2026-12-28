@@ -77,7 +77,17 @@ class HBoardInputMethodService : InputMethodService() {
                 val isShiftKeyActive = key.action == KeyAction.SHIFT && shifted
                 val keyView = TextView(this).apply {
                     text = if (isShiftKeyActive) "⇧\\nON" else shownLabel
-                    textSize = if (isShiftKeyActive) 15f else 19f
+                    // Keep multi-code-point Myanmar labels readable in the ten-key Shift row.
+                    val labelCodePoints = shownLabel.codePointCount(0, shownLabel.length)
+                    textSize = when {
+                        isShiftKeyActive -> 15f
+                        labelCodePoints >= 4 -> 12f
+                        labelCodePoints == 3 -> 14f
+                        labelCodePoints == 2 -> 16f
+                        else -> 19f
+                    }
+                    maxLines = 1
+                    includeFontPadding = true
                     typeface = if (isShiftKeyActive) android.graphics.Typeface.DEFAULT_BOLD
                         else android.graphics.Typeface.DEFAULT
                     gravity = Gravity.CENTER
