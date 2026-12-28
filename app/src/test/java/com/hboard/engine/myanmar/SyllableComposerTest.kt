@@ -17,6 +17,10 @@ class SyllableComposerTest {
         val c = SyllableComposer(); c.append("က္က")
         assertEquals("", c.deleteClusterOrChar())
     }
+    @Test fun backspaceDeletesKinziCluster() {
+        val c = SyllableComposer(); c.append("င်္က")
+        assertEquals("", c.deleteClusterOrChar())
+    }
     @Test fun emptyBackspaceIsSafe() { assertEquals("", SyllableComposer().deleteClusterOrChar()) }
     @Test fun preservesEnglishAndSpaces() {
         val c = SyllableComposer(); c.append("hello က")
