@@ -17,7 +17,7 @@ class IosKeyboardView @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : View(context, attrs) {
     var theme: KeyboardTheme = KeyboardTheme.IOS_LIGHT
-        set(value) { field = value; invalidate() }
+        set(value) { field = value; invalidate(); onThemeChanged?.invoke(value) }
 
     var layoutSpec: KeyboardLayoutSpec? = null
         set(value) {
@@ -31,6 +31,7 @@ class IosKeyboardView @JvmOverloads constructor(
     var isShifted: Boolean = false
         set(value) { field = value; invalidate() }
 
+    var onThemeChanged: ((KeyboardTheme) -> Unit)? = null
     var onKeyTriggered: ((KeySpec, Boolean) -> Unit)? = null
 
     private val density = resources.displayMetrics.density
