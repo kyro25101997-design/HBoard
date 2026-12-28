@@ -7,23 +7,36 @@ class UnicodeNormalizerTest {
     @Test fun reordersMedialBeforeE() { assertEquals("ကျေ", UnicodeNormalizer.normalize("ကေျ")) }
     @Test fun reordersVowelsAndTones() { assertEquals("ကိ့း", UnicodeNormalizer.normalize("ကး့ိ")) }
     @Test fun preservesStackedConsonants() { assertEquals("က္က", UnicodeNormalizer.normalize("က္က")) }
-    @Test fun preservesKinzi() { assertEquals("င်္က", UnicodeNormalizer.normalize("င်္က")) }
-    @Test fun removesRepeatedMarks() { assertEquals("ကိ", UnicodeNormalizer.normalize("ကိိ")) }
+    @Test fun preservesKinziPrefix() { assertEquals("င်္က", UnicodeNormalizer.normalize("င်္က")) }
+    @Test fun removesAdjacentRepeatedMarks() { assertEquals("ကိ", UnicodeNormalizer.normalize("ကိိ")) }
     @Test fun preservesLatinDigitsPunctuationAndJoiners() {
         val input = "hello 123, က\u200Dျ!"
         assertEquals(input, UnicodeNormalizer.normalize(input))
     }
-    @Test fun conversionIsOptIn() {
-        val input = "legacy"
+    @Test fun leavesUnknownStandaloneMarkNonDestructively() {
+        assertEquals("\u1037", UnicodeNormalizer.normalize("\u1037"))
+    }
+    @Test fun legacyConversionIsOptIn() {
+        val input = "အျပည္ျပည္ဆိုင္ရာ လူ႔အခြင့္အေရး ေၾကညာစာတမ္း"
         assertEquals(input, MyanmarTextImport.importText(input).text)
     }
-    @Test fun converterAdapterIsExplicit() {
-        val detector = ZawgyiDetector { true }
-        val converter = object : ZawgyiConverter {
-            override fun toUnicode(input: String) = Result("မြန်မာ", true)
-        }
-        val result = MyanmarTextImport.importText("legacy", true, detector, converter)
-        assertEquals("မြန်မာ", result.text)
-        assertTrue(result.converted)
+    @Test fun googleDetectorAndConverterHandleDocumentedZawgyiSample() {
+        val adapter = GoogleMyanmarToolsAdapter()
+        val unicode = "အပြည်ပြည်ဆိုင်ရာ လူ့အခွင့်အရေး ကြေညာစာတမ်း"
+        val zawgyi = "အျပည္ျပည္ဆိုင္ရာ လူ႔အခြင့္အေရး ေၾကညာစာတမ္း"
+        assertTrue(adapter.probability(zawgyi) > 0.999)
+        assertTrue(adapter.probability(unicode) < 0.001)
+        val imported = MyanmarTextImport.importText(zawgyi, true, adapter, adapter)
+        assertTrue(imported.converted)
+        assertEquals(unicode, imported.text)
+    }
+    @Test fun unicodeZawgyiUnicodeRoundTripUsesVerifiedRules() {
+        val adapter = GoogleMyanmarToolsAdapter()
+        val unicode = "အပြည်ပြည်ဆိုင်ရာ လူ့အခွင့်အရေး ကြေညာစာတမ်း"
+        val zawgyi = adapter.toZawgyi(unicode)
+        assertTrue(zawgyi.converted)
+        val back = adapter.toUnicode(zawgyi.text)
+        assertTrue(back.converted)
+        assertEquals(unicode, back.text)
     }
 }
