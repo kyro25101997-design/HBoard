@@ -113,7 +113,12 @@
             "ဈွ",
             "ဈှ"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
         {
           "id": "nya_small",
           "label": "ဉ",
@@ -137,12 +142,7 @@
             "ညွ",
             "ညှ"
           ]
-        }
-      ]
-    },
-    {
-      "weight": 1,
-      "keys": [
+        },
         {
           "id": "tta",
           "label": "ဋ",
@@ -226,7 +226,12 @@
             "ထွ",
             "ထှ"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
         {
           "id": "da",
           "label": "ဒ",
@@ -274,12 +279,7 @@
             "ပွ",
             "ပှ"
           ]
-        }
-      ]
-    },
-    {
-      "weight": 1,
-      "keys": [
+        },
         {
           "id": "pha",
           "label": "ဖ",
@@ -339,7 +339,12 @@
             "ယွ",
             "ယှ"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
         {
           "id": "ra",
           "label": "ရ",
@@ -435,9 +440,7 @@
           "output": "ေ",
           "popup": [
             "ေ",
-            "ဲ",
-            "ိ",
-            "ီ"
+            "ဲ"
           ]
         },
         {
@@ -446,8 +449,7 @@
           "output": "ိ",
           "popup": [
             "ိ",
-            "ီ",
-            "ံ"
+            "ီ"
           ]
         },
         {
@@ -456,8 +458,7 @@
           "output": "ီ",
           "popup": [
             "ီ",
-            "ိ",
-            "ဲ"
+            "ိ"
           ]
         },
         {
@@ -495,12 +496,7 @@
             "ာ",
             "ါ"
           ]
-        }
-      ]
-    },
-    {
-      "weight": 1,
-      "keys": [
+        },
         {
           "id": "vowel_tall_aa",
           "label": "ါ",
@@ -509,55 +505,12 @@
             "ါ",
             "ာ"
           ]
-        },
-        {
-          "id": "anusvara",
-          "label": "ံ",
-          "output": "ံ",
-          "popup": [
-            "ံ",
-            "မ်"
-          ]
-        },
-        {
-          "id": "asat",
-          "label": "်",
-          "output": "်",
-          "popup": [
-            "်",
-            "့",
-            "း"
-          ]
-        },
-        {
-          "id": "dot_below",
-          "label": "့",
-          "output": "့",
-          "popup": [
-            "့",
-            "်"
-          ]
-        },
-        {
-          "id": "visarga",
-          "label": "း",
-          "output": "း",
-          "popup": [
-            "း",
-            "့"
-          ]
-        },
-        {
-          "id": "virama",
-          "label": "္",
-          "output": "္",
-          "popup": [
-            "္",
-            "က္က",
-            "စ္စ",
-            "န္တ"
-          ]
-        },
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
         {
           "id": "medial_ya",
           "label": "ျ",
@@ -601,6 +554,54 @@
             "ြ",
             "ွ"
           ]
+        },
+        {
+          "id": "virama",
+          "label": "္",
+          "output": "္",
+          "popup": [
+            "္",
+            "က္က",
+            "စ္စ",
+            "န္တ"
+          ]
+        },
+        {
+          "id": "asat",
+          "label": "်",
+          "output": "်",
+          "popup": [
+            "်",
+            "့",
+            "း"
+          ]
+        },
+        {
+          "id": "anusvara",
+          "label": "ံ",
+          "output": "ံ",
+          "popup": [
+            "ံ",
+            "မ်"
+          ]
+        },
+        {
+          "id": "dot_below",
+          "label": "့",
+          "output": "့",
+          "popup": [
+            "့",
+            "်"
+          ]
+        },
+        {
+          "id": "visarga",
+          "label": "း",
+          "output": "း",
+          "popup": [
+            "း",
+            "့"
+          ]
         }
       ]
     },
@@ -611,26 +612,26 @@
           "id": "switch",
           "label": "EN / MY",
           "action": "MODE_SWITCH",
-          "weight": 1.3
+          "weight": 1.25
         },
         {
           "id": "space",
           "label": "space",
           "output": " ",
           "action": "SPACE",
-          "weight": 4.4
+          "weight": 4.5
         },
         {
           "id": "backspace",
           "label": "⌫",
           "action": "BACKSPACE",
-          "weight": 1.3
+          "weight": 1.25
         },
         {
           "id": "enter",
           "label": "↵",
           "action": "ENTER",
-          "weight": 1.3
+          "weight": 1.25
         }
       ]
     }
