@@ -47,4 +47,17 @@ class KeyboardLayoutParserTest {
         val json = """{"schemaVersion":2,"id":"bad","language":"my_MM","rows":[{"keys":[{"id":"x","label":"က"}]}]}"""
         assertThrows(IllegalArgumentException::class.java) { parser.parse(json) }
     }
+    @Test fun parsesTenDistinctMyanmarShiftCharactersIncludingMultiCodePointOutputs() {
+        val characters = listOf("ဣ", "၎င်း", "ဩ", "ဪ", "ဿ", "၏", "ဏ္ဍ", "ဤ", "၌", "၍")
+        val shiftKeys = characters.mapIndexed { index, value ->
+            """{"id":"shift_$index","label":"$value","output":"$value"}"""
+        }.joinToString(",")
+        val json = """{"schemaVersion":1,"id":"my","language":"my_MM","rows":[{"keys":[{"id":"normal_e","label":"ေ","output":"ေ"},{"id":"normal_i","label":"ိ","output":"ိ"}]}],"shiftRows":[{"keys":[$shiftKeys]}]}"""
+        val layout = parser.parse(json)
+        assertEquals(characters, layout.shiftRows.single().keys.map { it.output })
+        assertEquals("၎င်း", layout.shiftRows.single().keys[1].output)
+        assertEquals("ဏ္ဍ", layout.shiftRows.single().keys[6].output)
+        assertTrue(layout.shiftRows.single().keys.map { it.output }.none { it in layout.rows.flatMap { row -> row.keys }.map { key -> key.output } })
+    }
+
 }
