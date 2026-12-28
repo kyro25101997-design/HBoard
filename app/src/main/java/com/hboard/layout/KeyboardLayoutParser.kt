@@ -2,13 +2,42 @@ package com.hboard.layout
 
 import com.google.gson.Gson
 import com.google.gson.JsonParseException
+import com.google.gson.JsonParser
 
 class KeyboardLayoutParser(private val gson: Gson = Gson()) {
     fun parse(json: String): KeyboardLayout {
         val layout = try {
-            gson.fromJson(json, KeyboardLayout::class.java)
+            val root = JsonParser.parseString(json).asJsonObject
+            val rows = root.getAsJsonArray("rows")
+                ?: throw IllegalArgumentException("Layout must contain rows")
+            rows.forEach { rowElement ->
+                val row = rowElement.asJsonObject
+                if (!row.has("weight") || row.get("weight").isJsonNull) {
+                    row.addProperty("weight", 1.0f)
+                }
+                val keys = row.getAsJsonArray("keys")
+                    ?: throw IllegalArgumentException("Every row must contain keys")
+                keys.forEach { keyElement ->
+                    val key = keyElement.asJsonObject
+                    if (!key.has("output") || key.get("output").isJsonNull) {
+                        key.add("output", key.get("label")?.deepCopy())
+                    }
+                    if (!key.has("action") || key.get("action").isJsonNull) {
+                        key.addProperty("action", "INPUT")
+                    }
+                    if (!key.has("weight") || key.get("weight").isJsonNull) {
+                        key.addProperty("weight", 1.0f)
+                    }
+                    if (!key.has("popup") || key.get("popup").isJsonNull) {
+                        key.add("popup", com.google.gson.JsonArray())
+                    }
+                }
+            }
+            gson.fromJson(root, KeyboardLayout::class.java)
         } catch (error: JsonParseException) {
             throw IllegalArgumentException("Keyboard layout JSON is invalid", error)
+        } catch (error: IllegalStateException) {
+            throw IllegalArgumentException("Keyboard layout JSON has an invalid shape", error)
         } ?: throw IllegalArgumentException("Keyboard layout is empty")
         validate(layout)
         return layout

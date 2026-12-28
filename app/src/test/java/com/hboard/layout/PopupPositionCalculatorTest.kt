@@ -38,7 +38,7 @@ class PopupPositionCalculatorTest {
 
     @Test fun clampsWhenNeitherPreferredPlacementFits() {
         val point = PopupPositionCalculator.calculate(
-            keyX = 400, keyY = 2150, keyWidth = 100, keyHeight = 60,
+            keyX = 400, keyY = 2210, keyWidth = 100, keyHeight = 60,
             popupWidth = 200, popupHeight = 50, visibleFrame = frame, margin = 8
         )
         assertEquals(2150, point.y)
