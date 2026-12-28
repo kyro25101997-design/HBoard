@@ -1,6 +1,7 @@
 package com.hboard.ime
 
 import android.graphics.Rect
+import android.content.ClipboardManager
 import android.graphics.drawable.GradientDrawable
 import android.inputmethodservice.InputMethodService
 import android.view.Gravity
@@ -76,6 +77,9 @@ class HBoardInputMethodService : InputMethodService() {
             minimumHeight = dp(290)
             setBackgroundColor(0xFF151D27.toInt())
         }
+        root.addView(buildToolbar(), LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(38)
+        ))
         visibleRows.forEach { rowSpec ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -146,6 +150,106 @@ class HBoardInputMethodService : InputMethodService() {
             ))
         }
         return root
+    }
+
+    /**
+     * Compact HeliBoard-inspired toolbar. Language-specific keys remain in HBoard assets;
+     * these actions are shared by both supported languages.
+     */
+    private fun buildToolbar(): View {
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(2), 0, dp(2), dp(3))
+        }
+        fun addTool(label: String, weight: Float = 1f, action: () -> Unit) {
+            val item = TextView(this).apply {
+                text = label
+                textSize = 14f
+                gravity = Gravity.CENTER
+                setTextColor(0xFFE2E8F0.toInt())
+                isSingleLine = true
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(9).toFloat()
+                    setColor(0xFF202B38.toInt())
+                    setStroke(dp(1), 0x22FFFFFF)
+                }
+                setOnClickListener { action() }
+            }
+            val params = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, weight)
+            params.setMargins(dp(2), 0, dp(2), 0)
+            bar.addView(item, params)
+        }
+        addTool(if (layoutId == "myanmar_basic") "MM" else "EN", 0.9f) {
+            dispatchKey(KeyboardKey("toolbar_language", "🌐", action = KeyAction.MODE_SWITCH))
+        }
+        addTool("📋", 0.8f) { showClipboardPanel() }
+        addTool("☺", 0.8f) { showEmojiPanel() }
+        addTool(if (symbolsMode) "ABC" else "?123", 1f) {
+            dispatchKey(KeyboardKey("toolbar_symbols", "?123", action =
+                if (symbolsMode) KeyAction.ALPHA_SWITCH else KeyAction.SYMBOL_SWITCH))
+        }
+        addTool("⌄", 0.65f) { requestHideSelf(0) }
+        return bar
+    }
+
+    /** Shows the current system clipboard item in a small paste panel. */
+    private fun showClipboardPanel() {
+        dismissKeyPopup()
+        val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+        val clipText = if (clipboard.hasPrimaryClip()) {
+            clipboard.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
+        } else ""
+        val decor = window?.window?.decorView ?: return
+        val frame = Rect()
+        decor.getWindowVisibleDisplayFrame(frame)
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xFF334155.toInt(), 0xFF111827.toInt())
+            ).apply {
+                cornerRadius = dp(14).toFloat()
+                setStroke(dp(1), 0x44FFFFFF)
+            }
+            elevation = dp(12).toFloat()
+        }
+        val heading = TextView(this).apply {
+            text = "Clipboard"
+            textSize = 14f
+            setTextColor(0xFF94A3B8.toInt())
+        }
+        val preview = TextView(this).apply {
+            text = if (clipText.isBlank()) "Clipboard is empty" else clipText
+            textSize = 16f
+            maxLines = 4
+            setTextColor(0xFFF8FAFC.toInt())
+            setPadding(0, dp(8), 0, dp(10))
+            setOnClickListener {
+                if (clipText.isNotEmpty()) {
+                    finishComposition()
+                    currentInputConnection?.commitText(clipText, 1)
+                    dismissKeyPopup()
+                }
+            }
+        }
+        panel.addView(heading)
+        panel.addView(preview)
+        val popup = PopupWindow(panel,
+            (frame.width() - dp(24)).coerceAtMost(dp(360)).coerceAtLeast(dp(220)),
+            LinearLayout.LayoutParams.WRAP_CONTENT, true).apply {
+            isTouchable = true
+            isOutsideTouchable = true
+            elevation = dp(12).toFloat()
+            setBackgroundDrawable(GradientDrawable().apply {
+                setColor(0xFF1E293B.toInt())
+                cornerRadius = dp(14).toFloat()
+            })
+        }
+        popupWindow = popup
+        popup.setOnDismissListener { if (popupWindow === popup) popupWindow = null }
+        popup.showAtLocation(decor, Gravity.TOP or Gravity.CENTER_HORIZONTAL, 0, frame.top + dp(12))
     }
 
     private fun keyBackground(key: KeyboardKey, isShifted: Boolean): GradientDrawable =
