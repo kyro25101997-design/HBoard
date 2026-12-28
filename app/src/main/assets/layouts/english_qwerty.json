@@ -3,32 +3,209 @@
   "id": "english_qwerty",
   "language": "en_US",
   "rows": [
-    {"weight":1.0,"keys":[
-      {"id":"q","label":"q","output":"q"},{"id":"w","label":"w","output":"w"},
-      {"id":"e","label":"e","output":"e"},{"id":"r","label":"r","output":"r"},
-      {"id":"t","label":"t","output":"t"},{"id":"y","label":"y","output":"y"},
-      {"id":"u","label":"u","output":"u"},{"id":"i","label":"i","output":"i"},
-      {"id":"o","label":"o","output":"o"},{"id":"p","label":"p","output":"p"}
-    ]},
-    {"weight":1.0,"keys":[
-      {"id":"a","label":"a","output":"a"},{"id":"s","label":"s","output":"s"},
-      {"id":"d","label":"d","output":"d"},{"id":"f","label":"f","output":"f"},
-      {"id":"g","label":"g","output":"g"},{"id":"h","label":"h","output":"h"},
-      {"id":"j","label":"j","output":"j"},{"id":"k","label":"k","output":"k"},
-      {"id":"l","label":"l","output":"l"}
-    ]},
-    {"weight":1.0,"keys":[
-      {"id":"shift","label":"⇧","action":"SHIFT","weight":1.4},
-      {"id":"z","label":"z","output":"z"},{"id":"x","label":"x","output":"x"},
-      {"id":"c","label":"c","output":"c"},{"id":"v","label":"v","output":"v"},
-      {"id":"b","label":"b","output":"b"},{"id":"n","label":"n","output":"n"},
-      {"id":"m","label":"m","output":"m"},
-      {"id":"backspace","label":"⌫","action":"BACKSPACE","weight":1.4}
-    ]},
-    {"weight":1.0,"keys":[
-      {"id":"switch","label":"MY / EN","action":"MODE_SWITCH","weight":1.8},
-      {"id":"space","label":"space","output":" ","action":"SPACE","weight":4.5},
-      {"id":"enter","label":"↵","action":"ENTER","weight":1.4}
-    ]}
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "q",
+          "label": "q",
+          "output": "q"
+        },
+        {
+          "id": "w",
+          "label": "w",
+          "output": "w"
+        },
+        {
+          "id": "e",
+          "label": "e",
+          "output": "e"
+        },
+        {
+          "id": "r",
+          "label": "r",
+          "output": "r"
+        },
+        {
+          "id": "t",
+          "label": "t",
+          "output": "t"
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "output": "y"
+        },
+        {
+          "id": "u",
+          "label": "u",
+          "output": "u"
+        },
+        {
+          "id": "i",
+          "label": "i",
+          "output": "i"
+        },
+        {
+          "id": "o",
+          "label": "o",
+          "output": "o"
+        },
+        {
+          "id": "p",
+          "label": "p",
+          "output": "p"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "a",
+          "label": "a",
+          "output": "a"
+        },
+        {
+          "id": "s",
+          "label": "s",
+          "output": "s"
+        },
+        {
+          "id": "d",
+          "label": "d",
+          "output": "d"
+        },
+        {
+          "id": "f",
+          "label": "f",
+          "output": "f"
+        },
+        {
+          "id": "g",
+          "label": "g",
+          "output": "g"
+        },
+        {
+          "id": "h",
+          "label": "h",
+          "output": "h"
+        },
+        {
+          "id": "j",
+          "label": "j",
+          "output": "j"
+        },
+        {
+          "id": "k",
+          "label": "k",
+          "output": "k"
+        },
+        {
+          "id": "l",
+          "label": "l",
+          "output": "l"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "shift",
+          "label": "⇧",
+          "action": "SHIFT",
+          "weight": 1.4
+        },
+        {
+          "id": "z",
+          "label": "z",
+          "output": "z"
+        },
+        {
+          "id": "x",
+          "label": "x",
+          "output": "x"
+        },
+        {
+          "id": "c",
+          "label": "c",
+          "output": "c"
+        },
+        {
+          "id": "v",
+          "label": "v",
+          "output": "v"
+        },
+        {
+          "id": "b",
+          "label": "b",
+          "output": "b"
+        },
+        {
+          "id": "n",
+          "label": "n",
+          "output": "n"
+        },
+        {
+          "id": "m",
+          "label": "m",
+          "output": "m"
+        },
+        {
+          "id": "backspace",
+          "label": "⌫",
+          "action": "BACKSPACE",
+          "weight": 1.4
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "symbols",
+          "label": "?123",
+          "output": "",
+          "action": "SYMBOL_SWITCH",
+          "weight": 1.1
+        },
+        {
+          "id": "emoji",
+          "label": "😍",
+          "output": "",
+          "action": "EMOJI",
+          "weight": 1
+        },
+        {
+          "id": "switch",
+          "label": "🌐",
+          "output": "",
+          "action": "MODE_SWITCH",
+          "weight": 1.1
+        },
+        {
+          "id": "space",
+          "label": "space",
+          "output": " ",
+          "action": "SPACE",
+          "weight": 4
+        },
+        {
+          "id": "backspace",
+          "label": "⌫",
+          "output": "",
+          "action": "BACKSPACE",
+          "weight": 1.1
+        },
+        {
+          "id": "enter",
+          "label": "↵",
+          "output": "",
+          "action": "ENTER",
+          "weight": 1.2
+        }
+      ]
+    }
   ]
 }
