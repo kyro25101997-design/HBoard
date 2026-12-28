@@ -5,7 +5,8 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import com.hboard.core.*
-import com.hboard.engine.myanmar.*
+import com.hboard.engine.myanmar.SyllableComposer
+import com.hboard.engine.myanmar.UnicodeNormalizer
 import com.hboard.ui.KeyboardView
 
 class HBoardService : InputMethodService() {
@@ -13,6 +14,7 @@ class HBoardService : InputMethodService() {
     private val composer = SyllableComposer()
 
     override fun onCreateInputView(): View = KeyboardView(this) { handleKey(it) }
+
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
         state.updateEditor(attribute)
@@ -21,7 +23,6 @@ class HBoardService : InputMethodService() {
 
     override fun onUpdateSelection(os: Int, oe: Int, ns: Int, ne: Int, cs: Int, ce: Int) {
         super.onUpdateSelection(os, oe, ns, ne, cs, ce)
-        // Keep our buffer while the editor reports an active composing span.
         if (composer.composing.isNotEmpty() &&
             (cs < 0 || ce < 0 || ns < cs || ne > ce)) {
             composer.clear()
@@ -51,22 +52,24 @@ class HBoardService : InputMethodService() {
                 val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: 0
                 if (action != 0) ic.performEditorAction(action) else ic.commitText("\n", 1)
             }
-            "မြန်မာ" -> state.setMode(InputMode.MYANMAR_UNICODE)
-            "EN" -> state.setMode(InputMode.ENGLISH)
-            "?123" -> state.setMode(InputMode.SYMBOLS)
+            "မြန်မာ" -> { flush(ic); state.setMode(InputMode.MYANMAR_UNICODE) }
+            "EN" -> { flush(ic); state.setMode(InputMode.ENGLISH) }
+            "?123" -> { flush(ic); state.setMode(InputMode.SYMBOLS) }
             else -> {
-                if (state.sensitiveField) ic.commitText(key, 1)
-                else {
-                    val text = composer.append(key)
-                    state.setComposing(text)
-                    ic.setComposingText(text, 1)
+                if (state.sensitiveField || state.mode != InputMode.MYANMAR_UNICODE) {
+                    flush(ic)
+                    ic.commitText(key, 1)
+                } else {
+                    val composing = composer.append(key)
+                    state.setComposing(composing)
+                    ic.setComposingText(composing, 1)
                 }
             }
         }
     }
 
     private fun deletePreviousCluster(ic: InputConnection) {
-        val before = ic.getTextBeforeCursor(32, 0)?.toString().orEmpty()
+        val before = ic.getTextBeforeCursor(64, 0)?.toString().orEmpty()
         if (before.isEmpty()) return
         var index = before.length
         var cp = before.codePointBefore(index)
@@ -89,6 +92,7 @@ class HBoardService : InputMethodService() {
                     if (stacked in 0x1000..0x1021) index -= Character.charCount(stacked)
                 }
             }
+            if (index >= 3 && before.substring(index - 3, index) == "\u1004\u103A\u1039") index -= 3
         }
         ic.deleteSurroundingText(before.length - index, 0)
     }
@@ -97,14 +101,17 @@ class HBoardService : InputMethodService() {
     private fun isMyanmarMark(cp: Int) = cp in 0x102B..0x103E || cp in 0x1056..0x1059
 
     private fun flush(ic: InputConnection) {
-        val text = composer.flush()
+        val raw = composer.composing
+        if (raw.isEmpty()) return
+        val normalized = UnicodeNormalizer.normalize(raw)
+        composer.clear()
         state.clearComposing()
-        // commitText replaces the current composing span; finishComposingText first
-        // would commit the raw span and then append a second normalized copy.
-        if (text.isNotEmpty()) ic.commitText(text, 1)
+        // commitText replaces the active composing span with the normalized text.
+        ic.commitText(normalized, 1)
     }
 
     override fun onFinishInput() {
+        currentInputConnection?.let { flush(it) }
         composer.clear()
         state.clearComposing()
         super.onFinishInput()
