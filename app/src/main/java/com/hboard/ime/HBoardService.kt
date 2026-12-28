@@ -34,6 +34,8 @@ class HBoardService : InputMethodService() {
         val ic = currentInputConnection ?: return
         when (key) {
             "Space" -> { flush(ic); ic.commitText(" ", 1) }
+            "Shift" -> Unit
+            "Voice" -> flush(ic)
             "Backspace" -> {
                 if (composer.composing.isNotEmpty()) {
                     val remaining = composer.deleteClusterOrChar()
