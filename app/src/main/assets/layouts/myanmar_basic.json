@@ -539,6 +539,16 @@
             "ဎွ",
             "ဎှ"
           ]
+        },
+        {
+          "id": "vowel_i",
+          "label": "ဣ",
+          "output": "ဣ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဣ"
+          ]
         }
       ]
     },
@@ -628,6 +638,26 @@
             "ဠွ",
             "ဠှ"
           ]
+        },
+        {
+          "id": "vowel_u",
+          "label": "ဩ",
+          "output": "ဩ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဩ"
+          ]
+        },
+        {
+          "id": "vowel_uu",
+          "label": "ဪ",
+          "output": "ဪ",
+          "action": "INPUT",
+          "weight": 1,
+          "popup": [
+            "ဪ"
+          ]
         }
       ]
     },
@@ -713,7 +743,12 @@
           "popup": [
             "့"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
         {
           "id": "visarga",
           "label": "း",
@@ -722,21 +757,6 @@
           "weight": 1,
           "popup": [
             "း"
-          ]
-        }
-      ]
-    },
-    {
-      "weight": 1,
-      "keys": [
-        {
-          "id": "vowel_i",
-          "label": "ဣ",
-          "output": "ဣ",
-          "action": "INPUT",
-          "weight": 1,
-          "popup": [
-            "ဣ"
           ]
         },
         {
@@ -747,26 +767,6 @@
           "weight": 1,
           "popup": [
             "၎င်း"
-          ]
-        },
-        {
-          "id": "vowel_u",
-          "label": "ဩ",
-          "output": "ဩ",
-          "action": "INPUT",
-          "weight": 1,
-          "popup": [
-            "ဩ"
-          ]
-        },
-        {
-          "id": "vowel_uu",
-          "label": "ဪ",
-          "output": "ဪ",
-          "action": "INPUT",
-          "weight": 1,
-          "popup": [
-            "ဪ"
           ]
         },
         {
