@@ -18,9 +18,15 @@ class HBoardService : InputMethodService() {
         state.updateEditor(attribute)
         composer.clear()
     }
+
     override fun onUpdateSelection(os: Int, oe: Int, ns: Int, ne: Int, cs: Int, ce: Int) {
         super.onUpdateSelection(os, oe, ns, ne, cs, ce)
-        if (ns != os || ne != oe) { composer.clear(); state.clearComposing() }
+        // Keep our buffer while the editor reports an active composing span.
+        if (composer.composing.isNotEmpty() &&
+            (cs < 0 || ce < 0 || ns < cs || ne > ce)) {
+            composer.clear()
+            state.clearComposing()
+        }
     }
 
     private fun handleKey(key: String) {
@@ -93,10 +99,9 @@ class HBoardService : InputMethodService() {
     private fun flush(ic: InputConnection) {
         val text = composer.flush()
         state.clearComposing()
-        if (text.isNotEmpty()) {
-            ic.finishComposingText()
-            ic.commitText(text, 1)
-        }
+        // commitText replaces the current composing span; finishComposingText first
+        // would commit the raw span and then append a second normalized copy.
+        if (text.isNotEmpty()) ic.commitText(text, 1)
     }
 
     override fun onFinishInput() {
