@@ -702,7 +702,7 @@ class HBoardInputMethodService : InputMethodService() {
             background = GradientDrawable().apply {
                 cornerRadius = dp(9).toFloat()
                 setColor(0xFF1E293B.toInt())
-                setStroke(dp(1), 0x3348FFFFFF)
+                setStroke(dp(1), 0x3348FFFFFF.toInt())
             }
         }
         panel.addView(search, LinearLayout.LayoutParams(
