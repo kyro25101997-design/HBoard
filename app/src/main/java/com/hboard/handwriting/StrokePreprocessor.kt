@@ -7,7 +7,8 @@ object StrokePreprocessor{
   if(samplesPerStroke<2||strokes.isEmpty()||strokes.any{it.isEmpty()})return emptyList()
   val all=strokes.flatten();if(all.any{!it.x.isFinite()||!it.y.isFinite()||!it.pressure.isFinite()})return emptyList()
   val minX=all.minOf{it.x};val maxX=all.maxOf{it.x};val minY=all.minOf{it.y};val maxY=all.maxOf{it.y}
-  val scale=2f/max(maxX-minX,maxY-minY,1e-4f);val cx=(minX+maxX)/2;val cy=(minY+maxY)/2
+  val extent=max(maxX-minX,max(maxY-minY,1e-4f))
+  val scale=2f/extent;val cx=(minX+maxX)/2;val cy=(minY+maxY)/2
   return strokes.map{s->
    if(s.size==1)return@map List(samplesPerStroke){s[0].copy(x=0f,y=0f)}
    val d=FloatArray(s.size);for(i in 1 until s.size)d[i]=d[i-1]+hypot(s[i].x-s[i-1].x,s[i].y-s[i-1].y)
