@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "myanmar_basic",
+  "language": "my_MM",
+  "rows": [
+    {"weight":1.0,"keys":[
+      {"id":"ka","label":"က","output":"က"},
+      {"id":"kha","label":"ခ","output":"ခ"},
+      {"id":"ga","label":"ဂ","output":"ဂ"},
+      {"id":"gha","label":"ဃ","output":"ဃ"},
+      {"id":"nga","label":"င","output":"င"}
+    ]},
+    {"weight":1.0,"keys":[
+      {"id":"vowel_e","label":"ေ","output":"ေ"},
+      {"id":"ca","label":"စ","output":"စ"},
+      {"id":"cha","label":"ဆ","output":"ဆ"},
+      {"id":"ja","label":"ဇ","output":"ဇ"},
+      {"id":"nya","label":"ည","output":"ည"}
+    ]},
+    {"weight":1.0,"keys":[
+      {"id":"shift","label":"⇧","action":"SHIFT","weight":1.4},
+      {"id":"space","label":"space","output":" ","action":"SPACE","weight":3.0},
+      {"id":"backspace","label":"⌫","action":"BACKSPACE","weight":1.4}
+    ]}
+  ]
+}

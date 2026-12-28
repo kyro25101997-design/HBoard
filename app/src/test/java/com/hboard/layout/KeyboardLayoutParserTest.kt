@@ -1,0 +1,25 @@
+package com.hboard.layout
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Test
+
+class KeyboardLayoutParserTest {
+    private val parser = KeyboardLayoutParser()
+
+    @Test fun parsesMyanmarUnicodeWithoutChangingCodePoints() {
+        val json = """{"schemaVersion":1,"id":"my","language":"my_MM","rows":[{"keys":[{"id":"ka","label":"က","output":"က"},{"id":"e","label":"ေ","output":"ေ"}]}]}"""
+        val layout = parser.parse(json)
+        assertEquals("က", layout.rows[0].keys[0].output)
+        assertEquals("ေ", layout.rows[0].keys[1].output)
+    }
+
+    @Test fun rejectsDuplicateKeyIds() {
+        val json = """{"schemaVersion":1,"id":"bad","language":"my_MM","rows":[{"keys":[{"id":"x","label":"က"},{"id":"x","label":"ခ"}]}]}"""
+        assertThrows(IllegalArgumentException::class.java) { parser.parse(json) }
+    }
+
+    @Test fun rejectsUnsupportedSchema() {
+        val json = """{"schemaVersion":2,"id":"bad","language":"my_MM","rows":[{"keys":[{"id":"x","label":"က"}]}]}"""
+        assertThrows(IllegalArgumentException::class.java) { parser.parse(json) }
+    }
+}

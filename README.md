@@ -1,21 +1,16 @@
-
 # HBoard
+HBoard is a data-driven Android keyboard for Myanmar Unicode and English.
 
-MayMi HBoard Android keyboard project recovery workspace.
+## Foundation
+- Kotlin Android application, package com.hboard
+- Minimum Android API 24
+- Android IME service with my_MM and en_US subtypes
+- JSON-backed keyboard layout schema and validation
+- Unit tests for Myanmar Unicode preservation and invalid layouts
+- GitHub Actions: unit tests, lint, and debug APK build
 
-## Recovery status
-
-This repository is being reconstructed from the supplied HBoard APK.
-
-Recovered Java files are decompiled using JADX. They are not the original source code and may be incomplete.
-
-## Planned work
-
-1. Review and organize recovered source files.
-2. Reconstruct the Android Gradle project.
-3. Add automated tests and GitHub Actions.
-4. Verify tests, lint, and release APK build.
-
-## Important
-
-No successful APK build is claimed yet. Decompiled code must be reviewed before release.
+## Architecture rules
+- Keyboard positions and key definitions live in JSON assets, not in the IME service.
+- Myanmar composition, Unicode normalization, spelling validation, and prediction
+  remain separate layers. Unicode normalization is not a spell checker.
+- No successful APK build is claimed until CI passes.
