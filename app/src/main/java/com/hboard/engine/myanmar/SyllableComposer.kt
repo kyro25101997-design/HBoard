@@ -1,21 +1,42 @@
 package com.hboard.engine.myanmar
-/** Preserves input order; safe backspace removes a Myanmar base with following marks. */
+
+/** Raw Unicode buffer; normalization is deferred until commit/flush. */
 class SyllableComposer {
- private val b=StringBuilder()
- val composing get()=b.toString()
- fun append(s:String):String {b.append(s);return UnicodeNormalizer.normalize(b.toString())}
- fun replace(s:String){b.setLength(0);b.append(s)}
- fun flush():String {val s=UnicodeNormalizer.normalize(b.toString());b.setLength(0);return s}
- fun clear(){b.setLength(0)}
- fun deleteClusterOrChar():String {
-  if(b.isEmpty())return ""
-  var start=b.length-1
-  if(Character.isLowSurrogate(b[start])&&start>0&&Character.isHighSurrogate(b[start-1]))start--
-  val cp=b.codePointAt(start)
-  if(cp in 0x102B..0x103E || cp in 0x1056..0x1059 || cp==0x1039 || cp==0x103A){
-   while(start>0){val p=b.codePointBefore(start);if(p !in 0x102B..0x103E && p !in 0x1056..0x1059 && p!=0x1039 && p!=0x103A)break;start-=Character.charCount(p)}
-   if(start>0){val p=b.codePointBefore(start);if(p in 0x1000..0x1021 || p in 0x1023..0x102A)start-=Character.charCount(p)}
-  }
-  b.delete(start,b.length);return b.toString()
- }
+    private val buffer = StringBuilder()
+    val composing: String get() = buffer.toString()
+    fun append(text: String): String { buffer.append(text); return buffer.toString() }
+    fun replace(text: String) { buffer.setLength(0); buffer.append(text) }
+    fun flush(): String {
+        val result = UnicodeNormalizer.normalize(buffer.toString())
+        buffer.setLength(0)
+        return result
+    }
+    fun clear() = buffer.setLength(0)
+    /** Delete one Myanmar syllable cluster or one non-Myanmar code point. */
+    fun deleteClusterOrChar(): String {
+        if (buffer.isEmpty()) return ""
+        var start = buffer.length - 1
+        if (Character.isLowSurrogate(buffer[start]) && start > 0 &&
+            Character.isHighSurrogate(buffer[start - 1])) start--
+        val last = buffer.codePointAt(start)
+        if (isMark(last) || last == 0x1039 || last == 0x103A) {
+            while (start > 0) {
+                val cp = buffer.codePointBefore(start)
+                if (!isMark(cp) && cp != 0x1039 && cp != 0x103A) break
+                start -= Character.charCount(cp)
+            }
+            if (start > 0) {
+                val base = buffer.codePointBefore(start)
+                if (isBase(base)) start -= Character.charCount(base)
+                while (start > 0 && buffer.codePointBefore(start) == 0x1039) {
+                    start--
+                    if (start > 0 && buffer.codePointBefore(start) in 0x1000..0x1021) start--
+                }
+            }
+        } else start -= Character.charCount(last)
+        buffer.delete(start, buffer.length)
+        return buffer.toString()
+    }
+    private fun isBase(cp: Int) = cp in 0x1000..0x1021 || cp in 0x1023..0x102A
+    private fun isMark(cp: Int) = cp in 0x102B..0x103E || cp in 0x1056..0x1059
 }
