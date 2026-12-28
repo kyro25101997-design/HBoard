@@ -405,35 +405,49 @@
           "label": "⇧",
           "output": "",
           "action": "SHIFT",
-          "weight": 1.25
+          "weight": 1
+        },
+        {
+          "id": "symbols",
+          "label": "?123",
+          "output": "",
+          "action": "SYMBOL_SWITCH",
+          "weight": 1.05
+        },
+        {
+          "id": "emoji",
+          "label": "😍",
+          "output": "",
+          "action": "EMOJI",
+          "weight": 0.95
         },
         {
           "id": "switch",
-          "label": "EN / MY",
+          "label": "🌐",
           "output": "",
           "action": "MODE_SWITCH",
-          "weight": 1.4
+          "weight": 1.1
         },
         {
           "id": "space",
           "label": "space",
           "output": " ",
           "action": "SPACE",
-          "weight": 4.2
+          "weight": 3.6
         },
         {
           "id": "backspace",
           "label": "⌫",
           "output": "",
           "action": "BACKSPACE",
-          "weight": 1.25
+          "weight": 1
         },
         {
           "id": "enter",
           "label": "↵",
           "output": "",
           "action": "ENTER",
-          "weight": 1.25
+          "weight": 1.1
         }
       ]
     }
@@ -839,35 +853,49 @@
           "label": "⇧",
           "output": "",
           "action": "SHIFT",
-          "weight": 1.25
+          "weight": 1
+        },
+        {
+          "id": "symbols",
+          "label": "?123",
+          "output": "",
+          "action": "SYMBOL_SWITCH",
+          "weight": 1.05
+        },
+        {
+          "id": "emoji",
+          "label": "😍",
+          "output": "",
+          "action": "EMOJI",
+          "weight": 0.95
         },
         {
           "id": "switch",
-          "label": "EN / MY",
+          "label": "🌐",
           "output": "",
           "action": "MODE_SWITCH",
-          "weight": 1.4
+          "weight": 1.1
         },
         {
           "id": "space",
           "label": "space",
           "output": " ",
           "action": "SPACE",
-          "weight": 4.2
+          "weight": 3.6
         },
         {
           "id": "backspace",
           "label": "⌫",
           "output": "",
           "action": "BACKSPACE",
-          "weight": 1.25
+          "weight": 1
         },
         {
           "id": "enter",
           "label": "↵",
           "output": "",
           "action": "ENTER",
-          "weight": 1.25
+          "weight": 1.1
         }
       ]
     }
