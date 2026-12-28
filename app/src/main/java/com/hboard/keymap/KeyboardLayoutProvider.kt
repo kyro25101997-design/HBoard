@@ -6,31 +6,32 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
 
-class KeyboardLayoutProvider(private val context: Context?) {
+class KeyboardLayoutProvider(private val context: Context) {
     private val cache = ConcurrentHashMap<String, LayoutDefinition>()
 
     fun load(layoutFile: String): LayoutDefinition = cache.getOrPut(layoutFile) {
         try {
-            val source = requireNotNull(context) { "Asset context unavailable" }
-                .assets.open("layouts/$layoutFile").bufferedReader().use { it.readText() }
-            parse(JSONObject(source))
+            val json = context.assets.open("layouts/$layoutFile").bufferedReader().use { it.readText() }
+            parse(JSONObject(json))
         } catch (_: Exception) {
             minimalFallback(layoutFile.substringBefore('.'))
         }
     }
 
     fun clearCache() = cache.clear()
-    fun loadDefault() = load("myanmar_standard_4row.json")
-    fun loadMyanmarQwerty() = load("myanmar_qwerty_mapped.json")
-    fun loadEnglishQwerty() = load("en_qwerty.json")
-    fun loadSymbols() = load("symbols_1.json")
+
+    fun loadDefault(): LayoutDefinition = load("myanmar_standard_4row.json")
+    fun loadMyanmarQwerty(): LayoutDefinition = load("myanmar_qwerty_mapped.json")
+    fun loadEnglishQwerty(): LayoutDefinition = load("en_qwerty.json")
+    fun loadSymbols(): LayoutDefinition = load("symbols_1.json")
 
     internal fun parse(root: JSONObject): LayoutDefinition {
         val id = root.getString("layoutId")
         val language = root.optString("language", "und")
         val rows = parseRows(root.getJSONArray("rows"))
         val layers = mutableMapOf<KeyLayer, List<List<KeySpec>>>()
-        root.optJSONObject("layers")?.let { layerJson ->
+        val layerJson = root.optJSONObject("layers")
+        if (layerJson != null) {
             KeyLayer.values().filter { it != KeyLayer.NORMAL }.forEach { layer ->
                 layerJson.optJSONArray(layer.name)?.let { layers[layer] = parseRows(it) }
             }
@@ -63,22 +64,28 @@ class KeyboardLayoutProvider(private val context: Context?) {
         }
 
     private fun parseKey(json: JSONObject): KeySpec {
-        val type = enumValue(json.optString("type"), KeyType.CHARACTER)
         val popups = json.optJSONArray("longPressPopup")?.let { array ->
             (0 until array.length()).map { i ->
                 val item = array.getJSONObject(i)
-                PopupOption(item.getString("label"), item.optString("commitText", item.getString("label")),
-                    if (item.has("codePoint")) item.optInt("codePoint") else null,
-                    enumValue(item.optString("visualRole"), KeyVisualRole.KEY))
+                PopupOption(
+                    label = item.getString("label"),
+                    commitText = item.optString("commitText", item.getString("label")),
+                    codePoint = if (item.has("codePoint")) item.optInt("codePoint") else null,
+                    visualRole = enumValue(item.optString("visualRole"), KeyVisualRole.KEY)
+                )
             }
         }.orEmpty()
+        val type = enumValue(json.optString("type"), KeyType.CHARACTER)
         return KeySpec(
-            id = json.getString("id"), label = json.getString("label"),
+            id = json.getString("id"),
+            label = json.getString("label"),
             commitText = json.optString("commitText").takeIf { json.has("commitText") && it.isNotEmpty() },
             codePoint = if (json.has("codePoint")) json.optInt("codePoint") else null,
             keyCode = if (json.has("keyCode")) json.optInt("keyCode") else null,
-            type = type, weight = json.optDouble("weight", 1.0).toFloat(),
-            longPressPopup = popups, isRepeatable = json.optBoolean("isRepeatable", type == KeyType.BACKSPACE),
+            type = type,
+            weight = json.optDouble("weight", 1.0).toFloat(),
+            longPressPopup = popups,
+            isRepeatable = json.optBoolean("isRepeatable", type == KeyType.BACKSPACE),
             isActionKey = json.optBoolean("isActionKey", type !in setOf(KeyType.CHARACTER, KeyType.COMBINING_MARK)),
             visualRole = enumValue(json.optString("visualRole"), defaultRole(type))
         )
@@ -98,10 +105,13 @@ class KeyboardLayoutProvider(private val context: Context?) {
         if (text.any { it.code in 0x1000..0x109F }) UnicodeNormalizer.normalize(text) else text
 
     private fun minimalFallback(id: String) = LayoutDefinition(
-        layoutId = "fallback_$id", language = "my_MM", rowCount = 1,
+        layoutId = "fallback_$id",
+        language = "my_MM",
+        rowCount = 1,
         rows = listOf(listOf(
-            KeySpec("fallback_a", "က"), KeySpec("fallback_space", "Space", type = KeyType.SPACE),
-            KeySpec("fallback_enter", "Enter", type = KeyType.ENTER, visualRole = KeyVisualRole.ACCENT)
+            KeySpec("fallback_a", "က", type = KeyType.CHARACTER),
+            KeySpec("fallback_space", "Space", type = KeyType.SPACE, visualRole = KeyVisualRole.SPACE),
+            KeySpec("fallback_enter", "Enter", type = KeyType.ENTER, isActionKey = true, visualRole = KeyVisualRole.ACCENT)
         ))
     )
 }

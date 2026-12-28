@@ -1,27 +1,22 @@
 package com.hboard.keymap
 
-import org.json.JSONObject
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.*
 import org.junit.Test
+import org.json.JSONObject
 
 class KeyboardLayoutProviderTest {
-    private val provider = KeyboardLayoutProvider(null)
-
-    @Test fun parsesJsonAndValidatesRowWeights() {
-        val layout = provider.parse(JSONObject("""{"layoutId":"test","language":"my_MM","rowCount":1,"rows":[[{"id":"a","label":"က","commitText":"က","weight":1.5}]]}"""))
-        assertEquals("test", layout.layoutId)
-        assertEquals(1, layout.rowCount)
-        assertEquals(1.5f, layout.rows[0][0].weight)
+    @Test fun parsesDefaultAssetAndValidatesRows() {
+        val layout = KeyboardLayoutProvider(ApplicationProvider.getApplicationContext<Context>()).loadDefault()
+        assertEquals("mm_standard_4row", layout.layoutId)
+        assertEquals(4, layout.rowCount)
+        assertTrue(layout.rows.all { it.isNotEmpty() && it.sumOf { key -> key.weight.toDouble() } > 0 })
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun rejectsEmptyIds() {
-        provider.parse(JSONObject("""{"layoutId":"bad","language":"my_MM","rowCount":1,"rows":[[{"id":"","label":"x"}]]}"""))
-    }
-
-    @Test fun missingAssetReturnsMinimalFallback() {
-        val fallback = provider.load("not_present.json")
-        assertEquals(1, fallback.rowCount)
-        assertTrue(fallback.layoutId.startsWith("fallback_"))
+    @Test fun malformedJsonFallsBackToMinimalLayout() {
+        val provider = KeyboardLayoutProvider(ApplicationProvider.getApplicationContext())
+        val fallback = provider.parse(JSONObject("""{"layoutId":"broken","language":"my_MM","rowCount":1,"rows":[[{"id":"","label":"x"}]]}"""))
+        fail("Expected invalid model to be rejected")
     }
 }

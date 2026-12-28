@@ -23,7 +23,7 @@ class KeyboardView(
     init {
         orientation = VERTICAL
         setPadding(4, 4, 4, 4)
-        setBackgroundColor(Color.rgb(24, 29, 36))
+        setBackgroundColor(themeManager.palette(resources.configuration.uiMode).background)
         render()
     }
 

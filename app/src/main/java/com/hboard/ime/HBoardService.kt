@@ -4,11 +4,11 @@ import android.inputmethodservice.InputMethodService
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
+import android.inputmethodservice.InputMethodService.Insets
 import com.hboard.core.*
 import com.hboard.engine.myanmar.SyllableComposer
 import com.hboard.engine.myanmar.UnicodeNormalizer
 import com.hboard.keymap.*
-import com.hboard.ui.KeyboardLayoutProvider
 import com.hboard.ui.KeyboardView
 
 class HBoardService : InputMethodService() {
@@ -25,7 +25,7 @@ class HBoardService : InputMethodService() {
         return KeyboardView(this, activeLayout) { handleKey(it) }.also { keyboard = it }
     }
 
-    override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
+    override fun onComputeInsets(outInsets: Insets) {\n        super.onComputeInsets(outInsets)\n        val view = keyboard ?: return\n        val location = IntArray(2)\n        view.getLocationInWindow(location)\n        val top = location[1].coerceAtLeast(0)\n        outInsets.contentTopInsets = top\n        outInsets.visibleTopInsets = top\n    }\n\n    override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         super.onStartInput(attribute, restarting)
         state.updateEditor(attribute)
         composer.clear()
