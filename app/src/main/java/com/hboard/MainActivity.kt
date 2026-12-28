@@ -3,11 +3,9 @@ package com.hboard
 import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
-import android.inputmethodservice.InputMethodService
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
-import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.LinearLayout
@@ -119,11 +117,11 @@ class MainActivity : Activity() {
     private fun isHBoardEnabled(): Boolean {
         val expected = ComponentName(this, HBoardInputMethodService::class.java)
         val manager = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-        return manager.enabledInputMethodList.any { it.id == expected.flattenToString() }
+        return manager.enabledInputMethodList.any { it.id == expected.flattenToShortString() }
     }
 
     private fun isHBoardSelected(): Boolean {
-        val expected = ComponentName(this, HBoardInputMethodService::class.java).flattenToString()
+        val expected = ComponentName(this, HBoardInputMethodService::class.java).flattenToShortString()
         return Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD) == expected
     }
 
