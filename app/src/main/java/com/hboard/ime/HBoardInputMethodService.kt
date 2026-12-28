@@ -612,7 +612,18 @@ class HBoardInputMethodService : InputMethodService() {
     }
 
     private fun typeText(value: String) {
+        if (value.isEmpty()) return
         val connection = currentInputConnection ?: return
+
+        // The Myanmar composer is only for Myanmar Unicode. Feeding English
+        // letters through it makes Latin input an unnecessary composing session
+        // and couples English backspace/commit behavior to Myanmar normalization.
+        if (layoutId != "myanmar_basic") {
+            finishComposition()
+            connection.commitText(value, 1)
+            return
+        }
+
         composer.type(value).forEach { event ->
             when (event) {
                 is MyanmarSyllableComposer.Event.SetComposing ->
