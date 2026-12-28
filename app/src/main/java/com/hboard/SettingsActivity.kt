@@ -6,7 +6,10 @@ import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Switch
+import android.widget.Spinner
+import android.widget.ArrayAdapter
 import android.widget.TextView
+import com.hboard.theme.KeyboardTheme
 
 /** Lightweight preferences screen for the HBoard keyboard. */
 class SettingsActivity : Activity() {
@@ -34,6 +37,33 @@ class SettingsActivity : Activity() {
         }
         content.addView(title)
         content.addView(subtitle)
+
+        val themeLabel = TextView(this).apply {
+            text = "Keyboard theme"
+            textSize = 16f
+            setTextColor(0xFFF8FAFC.toInt())
+            setPadding(dp(2), dp(8), dp(2), dp(8))
+        }
+        content.addView(themeLabel)
+        val themeSpinner = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@SettingsActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                KeyboardTheme.entries.map { it.name.replace('_', ' ').lowercase().replaceFirstChar(Char::uppercase) }
+            )
+            val currentId = prefs.getString("keyboard_theme", "ios_light")
+            setSelection(KeyboardTheme.entries.indexOfFirst { it.id == currentId }.coerceAtLeast(0))
+            onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+                override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
+                override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                    prefs.edit().putString("keyboard_theme", KeyboardTheme.entries[position].id).apply()
+                }
+            }
+        }
+        content.addView(themeSpinner, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(48)
+        ))
+
         content.addView(settingSwitch(
             "Key preview",
             "Show a small preview above a key when it is tapped.",
