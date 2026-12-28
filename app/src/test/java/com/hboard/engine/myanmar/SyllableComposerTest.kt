@@ -1,9 +1,25 @@
 package com.hboard.engine.myanmar
+
 import org.junit.Assert.*
 import org.junit.Test
-class SyllableComposerTest{
- @Test fun preservesMyanmarSequence(){val c=SyllableComposer();assertEquals("မြန်မာ",c.append("မြန်မာ"))}
- @Test fun preservesStackedConsonant(){val c=SyllableComposer();c.append("က");c.append("္");c.append("က");assertEquals("က္က",c.composing)}
- @Test fun backspaceDeletesCluster(){val c=SyllableComposer();c.append("ကိ");assertEquals("",c.deleteClusterOrChar())}
- @Test fun emptyBackspaceSafe(){assertEquals("",SyllableComposer().deleteClusterOrChar())}
+
+class SyllableComposerTest {
+    @Test fun doesNotNormalizeDuringComposition() {
+        val c = SyllableComposer()
+        assertEquals("ကေျ", c.append("ကေျ"))
+        assertEquals("ကျေ", c.flush())
+    }
+    @Test fun backspaceDeletesMyanmarCluster() {
+        val c = SyllableComposer(); c.append("ကိ")
+        assertEquals("", c.deleteClusterOrChar())
+    }
+    @Test fun backspaceDeletesStackedSyllable() {
+        val c = SyllableComposer(); c.append("က္က")
+        assertEquals("", c.deleteClusterOrChar())
+    }
+    @Test fun emptyBackspaceIsSafe() { assertEquals("", SyllableComposer().deleteClusterOrChar()) }
+    @Test fun preservesEnglishAndSpaces() {
+        val c = SyllableComposer(); c.append("hello က")
+        assertEquals("hello က", c.flush())
+    }
 }
