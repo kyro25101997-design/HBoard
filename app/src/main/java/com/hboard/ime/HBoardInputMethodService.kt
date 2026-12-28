@@ -13,10 +13,7 @@ import com.hboard.layout.KeyboardLayoutParser
 import com.hboard.unicode.MyanmarSyllableComposer
 import java.util.Locale
 
-/**
- * JSON-driven IME. The service owns input dispatch only; key rows and key
- * definitions are loaded from assets/layouts and never positioned here.
- */
+/** JSON-driven IME: assets define every row and key; this service dispatches input only. */
 class HBoardInputMethodService : InputMethodService() {
     private val parser = KeyboardLayoutParser()
     private val composer = MyanmarSyllableComposer()
@@ -62,8 +59,11 @@ class HBoardInputMethodService : InputMethodService() {
                 gravity = Gravity.CENTER
             }
             rowSpec.keys.forEach { key ->
+                val shownLabel = if (shifted && key.action == KeyAction.INPUT) {
+                    key.label.uppercase(Locale.ROOT)
+                } else key.label
                 val keyView = TextView(this).apply {
-                    text = key.label
+                    text = shownLabel
                     textSize = 19f
                     gravity = Gravity.CENTER
                     setTextColor(0xFFF1F5F9.toInt())
@@ -121,10 +121,8 @@ class HBoardInputMethodService : InputMethodService() {
             when (event) {
                 is MyanmarSyllableComposer.Event.SetComposing ->
                     connection.setComposingText(event.text, 1)
-                is MyanmarSyllableComposer.Event.Commit -> {
-                    connection.finishComposingText()
+                is MyanmarSyllableComposer.Event.Commit ->
                     connection.commitText(event.text, 1)
-                }
             }
         }
     }
@@ -136,7 +134,8 @@ class HBoardInputMethodService : InputMethodService() {
         }
         composer.finish().forEach { event ->
             if (event is MyanmarSyllableComposer.Event.Commit) {
-                connection.finishComposingText()
+                // commitText replaces the active composing span; calling finishComposingText
+                // first would finalize it and then insert the same text a second time.
                 connection.commitText(event.text, 1)
             }
         }
@@ -145,17 +144,14 @@ class HBoardInputMethodService : InputMethodService() {
     private fun backspace() {
         val connection = currentInputConnection ?: return
         val updated = composer.backspace()
-        if (updated != null) {
-            connection.setComposingText(updated, 1)
-        } else {
-            connection.deleteSurroundingTextInCodePoints(1, 0)
-        }
+        if (updated != null) connection.setComposingText(updated, 1)
+        else connection.deleteSurroundingTextInCodePoints(1, 0)
     }
 
     private fun performEnter() {
         finishComposition()
-        val info = currentInputEditorInfo
-        val action = info?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: EditorInfo.IME_ACTION_UNSPECIFIED
+        val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)
+            ?: EditorInfo.IME_ACTION_UNSPECIFIED
         if (action == EditorInfo.IME_ACTION_UNSPECIFIED || action == EditorInfo.IME_ACTION_NONE ||
             !sendDefaultEditorAction(true)
         ) {
