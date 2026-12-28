@@ -21,6 +21,18 @@ class KeyboardLayoutParserTest {
         assertEquals(listOf("က", "က္က", "ကျ"), layout.rows[0].keys[0].popup)
     }
 
+    @Test fun parsesDedicatedShiftLayerWithoutChangingNormalLayer() {
+        val json = """{"schemaVersion":1,"id":"my","language":"my_MM","rows":[{"keys":[{"id":"ka","label":"က"}]}],"shiftRows":[{"keys":[{"id":"jha","label":"ဈ"}]}]}"""
+        val layout = parser.parse(json)
+        assertEquals("က", layout.rows[0].keys[0].output)
+        assertEquals("ဈ", layout.shiftRows[0].keys[0].output)
+    }
+
+    @Test fun allowsLegacyLayoutsWithoutShiftRows() {
+        val json = """{"schemaVersion":1,"id":"en","language":"en_US","rows":[{"keys":[{"id":"a","label":"a"}]}]}"""
+        assertTrue(parser.parse(json).shiftRows.isEmpty())
+    }
+
     @Test fun rejectsDuplicatePopupChoices() {
         val json = """{"schemaVersion":1,"id":"my","language":"my_MM","rows":[{"keys":[{"id":"ka","label":"က","popup":["က","က"]}]}]}"""
         assertThrows(IllegalArgumentException::class.java) { parser.parse(json) }
