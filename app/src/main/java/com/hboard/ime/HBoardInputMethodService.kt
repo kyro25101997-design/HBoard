@@ -74,13 +74,34 @@ class HBoardInputMethodService : InputMethodService() {
                 val shownLabel = if (shifted && data.shiftRows.isEmpty() && key.action == KeyAction.INPUT) {
                     key.label.uppercase(Locale.ROOT)
                 } else key.label
+                val isShiftKeyActive = key.action == KeyAction.SHIFT && shifted
                 val keyView = TextView(this).apply {
-                    text = shownLabel
-                    textSize = 19f
+                    text = if (isShiftKeyActive) "⇧\\nON" else shownLabel
+                    textSize = if (isShiftKeyActive) 15f else 19f
+                    typeface = if (isShiftKeyActive) android.graphics.Typeface.DEFAULT_BOLD
+                        else android.graphics.Typeface.DEFAULT
                     gravity = Gravity.CENTER
-                    setTextColor(0xFFF1F5F9.toInt())
+                    setTextColor(0xFFF8FAFC.toInt())
                     background = keyBackground(key, shifted)
+                    isSelected = isShiftKeyActive
+                    isActivated = isShiftKeyActive
+                    contentDescription = if (key.action == KeyAction.SHIFT) {
+                        if (shifted) "Shift on" else "Shift off"
+                    } else key.label
+                    elevation = if (isShiftKeyActive) dp(5).toFloat() else dp(1).toFloat()
                     isFocusable = false
+                    setOnTouchListener { view, event ->
+                        when (event.actionMasked) {
+                            android.view.MotionEvent.ACTION_DOWN -> {
+                                view.animate().scaleX(0.94f).scaleY(0.94f).alpha(0.82f).setDuration(65).start()
+                            }
+                            android.view.MotionEvent.ACTION_UP,
+                            android.view.MotionEvent.ACTION_CANCEL -> {
+                                view.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(90).start()
+                            }
+                        }
+                        false
+                    }
                     setOnClickListener { dispatchKey(key) }
                     setOnLongClickListener {
                         if (key.popup.isEmpty()) false else {
@@ -105,13 +126,17 @@ class HBoardInputMethodService : InputMethodService() {
             cornerRadius = dp(8).toFloat()
             val color = when (key.action) {
                 KeyAction.ENTER -> 0xFF2563EB.toInt()
-                KeyAction.SHIFT -> if (isShifted) 0xFF2563EB.toInt() else 0xFF3A4859.toInt()
+                KeyAction.SHIFT -> if (isShifted) 0xFF0877E8.toInt() else 0xFF3A4859.toInt()
                 KeyAction.BACKSPACE, KeyAction.MODE_SWITCH, KeyAction.LANGUAGE_SWITCH ->
                     0xFF303B49.toInt()
                 else -> 0xFF263241.toInt()
             }
             setColor(color)
-            setStroke(dp(1), 0x18FFFFFF)
+            if (key.action == KeyAction.SHIFT && isShifted) {
+                setStroke(dp(2), 0xFFFFFFFF.toInt())
+            } else {
+                setStroke(dp(1), 0x28FFFFFF)
+            }
         }
 
     private fun dispatchKey(key: KeyboardKey) {
