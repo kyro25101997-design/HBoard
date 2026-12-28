@@ -5,6 +5,9 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
 import android.view.Gravity
+import android.view.MotionEvent
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
@@ -20,6 +23,7 @@ class KeyboardView(
 ) : LinearLayout(context) {
     private var activeLayer: KeyLayer = KeyLayer.NORMAL
     private val themeManager = KeyboardThemeManager()
+    private val repeatHandler = Handler(Looper.getMainLooper())
 
     init {
         orientation = VERTICAL
@@ -58,8 +62,26 @@ class KeyboardView(
                     isEnabled = key.visualRole != KeyVisualRole.DISABLED
                     setBackgroundColor(themeManager.colorFor(key.visualRole, palette))
                     setOnClickListener { onKey(key) }
+                    val repeatTask = object : Runnable {
+                        override fun run() {
+                            if (key.type == com.hboard.keymap.KeyType.BACKSPACE && key.isRepeatable) {
+                                onKey(key)
+                                repeatHandler.postDelayed(this, 65L)
+                            }
+                        }
+                    }
+                    setOnTouchListener { target, event ->
+                        if (event.action == MotionEvent.ACTION_UP || event.action == MotionEvent.ACTION_CANCEL) {
+                            repeatHandler.removeCallbacks(repeatTask)
+                        }
+                        false
+                    }
                     setOnLongClickListener {
-                        if (key.longPressPopup.isNotEmpty()) {
+                        if (key.type == com.hboard.keymap.KeyType.BACKSPACE && key.isRepeatable) {
+                            onKey(key)
+                            repeatHandler.postDelayed(repeatTask, 350L)
+                            true
+                        } else if (key.longPressPopup.isNotEmpty()) {
                             AlertDialog.Builder(context)
                                 .setItems(key.longPressPopup.map { it.label }.toTypedArray()) { _, which ->
                                     onKey(key.copy(label = key.longPressPopup[which].label,

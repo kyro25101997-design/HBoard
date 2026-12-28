@@ -39,6 +39,14 @@ data class LayoutDefinition(
     val rows: List<List<KeySpec>>,
     val layers: Map<KeyLayer, List<List<KeySpec>>> = emptyMap()
 ) {
-    fun rowsFor(layer: KeyLayer): List<List<KeySpec>> =
-        layers[layer] ?: if (layer == KeyLayer.NORMAL) rows else rows
+    fun rowsFor(layer: KeyLayer): List<List<KeySpec>> {
+        layers[layer]?.let { return it }
+        if (layer == KeyLayer.NORMAL || !language.equals("en_US", ignoreCase = true)) return rows
+        return rows.map { row -> row.map { key ->
+            if (key.type == KeyType.CHARACTER) key.copy(
+                label = key.label.uppercase(),
+                commitText = key.commitText?.uppercase()
+            ) else key
+        } }
+    }
 }
