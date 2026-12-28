@@ -1,0 +1,11 @@
+{
+  "layoutId":"mm_qwerty_mapped",
+  "language":"my_MM",
+  "rowCount":4,
+  "rows":[
+    [{"id":"q","label":"ဆ","commitText":"ဆ"},{"id":"w","label":"တ","commitText":"တ"},{"id":"e","label":"န","commitText":"န"},{"id":"r","label":"မ","commitText":"မ"},{"id":"t","label":"အ","commitText":"အ"},{"id":"y","label":"ပ","commitText":"ပ"},{"id":"u","label":"က","commitText":"က"},{"id":"i","label":"င","commitText":"င"},{"id":"o","label":"သ","commitText":"သ"},{"id":"p","label":"စ","commitText":"စ"}],
+    [{"id":"a","label":"ေ","commitText":"ေ","type":"COMBINING_MARK"},{"id":"s","label":"ျ","commitText":"ျ","type":"COMBINING_MARK"},{"id":"d","label":"ိ","commitText":"ိ","type":"COMBINING_MARK"},{"id":"f","label":"်","commitText":"်","type":"COMBINING_MARK"},{"id":"g","label":"ာ","commitText":"ာ","type":"COMBINING_MARK"},{"id":"h","label":"့","commitText":"့","type":"COMBINING_MARK"},{"id":"j","label":"ြ","commitText":"ြ","type":"COMBINING_MARK"},{"id":"k","label":"ု","commitText":"ု","type":"COMBINING_MARK"},{"id":"l","label":"ူ","commitText":"ူ","type":"COMBINING_MARK"}],
+    [{"id":"shift","label":"Shift","type":"SHIFT","weight":1.5},{"id":"z","label":"ဖ","commitText":"ဖ"},{"id":"x","label":"ထ","commitText":"ထ"},{"id":"c","label":"ခ","commitText":"ခ"},{"id":"v","label":"လ","commitText":"လ"},{"id":"b","label":"ဘ","commitText":"ဘ"},{"id":"n","label":"ယ","commitText":"ယ"},{"id":"m","label":"ဝ","commitText":"ဝ"},{"id":"backspace","label":"⌫","type":"BACKSPACE","isRepeatable":true,"weight":1.5}],
+    [{"id":"lang","label":"မြန်မာ","type":"LANG_SWITCH"},{"id":"symbols","label":"?123","type":"MODE_SWITCH"},{"id":"space","label":"Space","type":"SPACE","weight":3.5},{"id":"period","label":".","commitText":"."},{"id":"enter","label":"Enter","type":"ENTER","visualRole":"ACCENT"}]
+  ]
+}

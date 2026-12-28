@@ -1,0 +1,9 @@
+{
+  "layoutId":"symbols_1","language":"und","rowCount":4,
+  "rows":[
+    [{"id":"n1","label":"1"},{"id":"n2","label":"2"},{"id":"n3","label":"3"},{"id":"n4","label":"4"},{"id":"n5","label":"5"},{"id":"n6","label":"6"},{"id":"n7","label":"7"},{"id":"n8","label":"8"},{"id":"n9","label":"9"},{"id":"n0","label":"0"}],
+    [{"id":"sym_at","label":"@"},{"id":"sym_hash","label":"#"},{"id":"sym_dollar","label":"$"},{"id":"sym_percent","label":"%"},{"id":"sym_amp","label":"&"},{"id":"sym_star","label":"*"},{"id":"sym_dash","label":"-"},{"id":"sym_plus","label":"+"},{"id":"sym_equal","label":"="}],
+    [{"id":"sym_shift","label":"=\\<","type":"MODE_SWITCH"},{"id":"sym_lparen","label":"("},{"id":"sym_rparen","label":")"},{"id":"sym_slash","label":"/"},{"id":"sym_colon","label":":"},{"id":"sym_semicolon","label":";"},{"id":"sym_quote","label":"'"},{"id":"sym_backspace","label":"⌫","type":"BACKSPACE","isRepeatable":true}],
+    [{"id":"abc","label":"ABC","type":"MODE_SWITCH"},{"id":"lang","label":"MM","type":"LANG_SWITCH"},{"id":"space","label":"Space","type":"SPACE","weight":3.5},{"id":"period","label":"."},{"id":"enter","label":"Enter","type":"ENTER","visualRole":"ACCENT"}]
+  ]
+}
