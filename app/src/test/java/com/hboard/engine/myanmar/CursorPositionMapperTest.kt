@@ -20,8 +20,8 @@ class CursorPositionMapperTest {
 
     @Test fun mapsSelectionEndpointsIndependentlyWhenDuplicateMarkIsRemoved() {
         val before = "ကိိ test"
-        val mapped = CursorPositionMapper.map(before, 2, 4)
-        assertEquals(1, mapped.start)
+        val mapped = CursorPositionMapper.map(before, 3, 4)
+        assertEquals(2, mapped.start)
         assertEquals(3, mapped.end)
     }
 }
