@@ -2,6 +2,7 @@ package com.hboard.ime
 
 import android.graphics.Rect
 import android.content.ClipboardManager
+import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.inputmethodservice.InputMethodService
 import android.view.Gravity
@@ -131,7 +132,13 @@ class HBoardInputMethodService : InputMethodService() {
                         false
                     }
                     setOnClickListener {
-                        showTapPreview(key, this)
+                        val preferences = getSharedPreferences("hboard_preferences", MODE_PRIVATE)
+                        if (preferences.getBoolean("haptic_feedback_enabled", false)) {
+                            performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP)
+                        }
+                        if (preferences.getBoolean("key_preview_enabled", true)) {
+                            showTapPreview(key, this)
+                        }
                         dispatchKey(key)
                     }
                     setOnLongClickListener {
@@ -188,6 +195,11 @@ class HBoardInputMethodService : InputMethodService() {
         addTool(if (symbolsMode) "ABC" else "?123", 1f) {
             dispatchKey(KeyboardKey("toolbar_symbols", "?123", action =
                 if (symbolsMode) KeyAction.ALPHA_SWITCH else KeyAction.SYMBOL_SWITCH))
+        }
+        addTool("⚙", 0.8f) {
+            dismissKeyPopup()
+            finishComposition()
+            startActivity(Intent(this, com.hboard.SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         addTool("⌄", 0.65f) { requestHideSelf(0) }
         return bar
