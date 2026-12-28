@@ -51,6 +51,13 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Remove broken AppCompat nine-patch overrides
+        shell: bash
+        run: |
+          set -euo pipefail
+          find "${{ env.PROJECT_DIR }}/app/src/main/res" \
+            -type f -name 'abc_list_divider_mtrl_alpha.9.png' -print -delete || true
+
       - name: Build debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
         working-directory: ${{ env.PROJECT_DIR }}
