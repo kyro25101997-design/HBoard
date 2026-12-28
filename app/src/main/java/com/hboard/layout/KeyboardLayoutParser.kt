@@ -11,6 +11,11 @@ class KeyboardLayoutParser(private val gson: Gson = Gson()) {
             val rows = root.getAsJsonArray("rows")
                 ?: throw IllegalArgumentException("Layout must contain rows")
             normalizeRows(rows)
+            // Gson does not apply Kotlin constructor defaults for absent JSON fields.
+            // Materialize an empty array so legacy layouts get a non-null Shift layer.
+            if (!root.has("shiftRows") || root.get("shiftRows").isJsonNull) {
+                root.add("shiftRows", com.google.gson.JsonArray())
+            }
             root.getAsJsonArray("shiftRows")?.let(::normalizeRows)
             gson.fromJson(root, KeyboardLayout::class.java)
         } catch (error: JsonParseException) {
