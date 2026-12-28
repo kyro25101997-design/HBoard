@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HBoard</string>
+    <string name="keyboard_name">HBoard Myanmar &amp; English Keyboard</string>
+    <string name="ime_subtype_myanmar">Myanmar</string>
+    <string name="ime_subtype_english">English (US)</string>
+</resources>

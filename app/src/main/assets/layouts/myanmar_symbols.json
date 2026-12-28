@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "id": "myanmar_symbols",
+  "language": "my_MM",
+  "rows": [
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "digit_0",
+          "label": "၁",
+          "output": "၁",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_1",
+          "label": "၂",
+          "output": "၂",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_2",
+          "label": "၃",
+          "output": "၃",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_3",
+          "label": "၄",
+          "output": "၄",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_4",
+          "label": "၅",
+          "output": "၅",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_5",
+          "label": "၆",
+          "output": "၆",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_6",
+          "label": "၇",
+          "output": "၇",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_7",
+          "label": "၈",
+          "output": "၈",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_8",
+          "label": "၉",
+          "output": "၉",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_9",
+          "label": "၀",
+          "output": "၀",
+          "action": "INPUT",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "sym2_0",
+          "label": "၊",
+          "output": "၊",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_1",
+          "label": "။",
+          "output": "။",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_2",
+          "label": "@",
+          "output": "@",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_3",
+          "label": "#",
+          "output": "#",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_4",
+          "label": "$",
+          "output": "$",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_5",
+          "label": "%",
+          "output": "%",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_6",
+          "label": "&",
+          "output": "&",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_7",
+          "label": "-",
+          "output": "-",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_8",
+          "label": "+",
+          "output": "+",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_9",
+          "label": "=",
+          "output": "=",
+          "action": "INPUT",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "shift",
+          "label": "⇧",
+          "output": "",
+          "action": "SHIFT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_0",
+          "label": "၁",
+          "output": "၁",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_1",
+          "label": "၂",
+          "output": "၂",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_2",
+          "label": "၃",
+          "output": "၃",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_3",
+          "label": "၄",
+          "output": "၄",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_4",
+          "label": "၅",
+          "output": "၅",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_5",
+          "label": "၆",
+          "output": "၆",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_6",
+          "label": "၇",
+          "output": "၇",
+          "action": "INPUT",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "alpha",
+          "label": "ABC",
+          "output": "",
+          "action": "ALPHA_SWITCH",
+          "weight": 1.2
+        },
+        {
+          "id": "globe",
+          "label": "🌐",
+          "output": "",
+          "action": "MODE_SWITCH",
+          "weight": 1.1
+        },
+        {
+          "id": "emoji",
+          "label": "😍",
+          "output": "",
+          "action": "EMOJI",
+          "weight": 1
+        },
+        {
+          "id": "space",
+          "label": "space",
+          "output": "",
+          "action": "SPACE",
+          "weight": 3.6
+        },
+        {
+          "id": "backspace",
+          "label": "⌫",
+          "output": "",
+          "action": "BACKSPACE",
+          "weight": 1.1
+        },
+        {
+          "id": "enter",
+          "label": "↵",
+          "output": "",
+          "action": "ENTER",
+          "weight": 1.2
+        }
+      ]
+    }
+  ],
+  "shiftRows": [
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "digit_0",
+          "label": "~",
+          "output": "~",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_1",
+          "label": "`",
+          "output": "`",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_2",
+          "label": "€",
+          "output": "€",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_3",
+          "label": "£",
+          "output": "£",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_4",
+          "label": "¥",
+          "output": "¥",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_5",
+          "label": "_",
+          "output": "_",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_6",
+          "label": "\\",
+          "output": "\\",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_7",
+          "label": "|",
+          "output": "|",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_8",
+          "label": "<",
+          "output": "<",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "digit_9",
+          "label": ">",
+          "output": ">",
+          "action": "INPUT",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "sym2_0",
+          "label": "(",
+          "output": "(",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_1",
+          "label": ")",
+          "output": ")",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_2",
+          "label": "[",
+          "output": "[",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_3",
+          "label": "]",
+          "output": "]",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_4",
+          "label": "{",
+          "output": "{",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_5",
+          "label": "}",
+          "output": "}",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_6",
+          "label": "?",
+          "output": "?",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym2_7",
+          "label": "!",
+          "output": "!",
+          "action": "INPUT",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "shift",
+          "label": "⇧",
+          "output": "",
+          "action": "SHIFT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_0",
+          "label": "(",
+          "output": "(",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_1",
+          "label": ")",
+          "output": ")",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_2",
+          "label": "[",
+          "output": "[",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_3",
+          "label": "]",
+          "output": "]",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_4",
+          "label": "{",
+          "output": "{",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_5",
+          "label": "}",
+          "output": "}",
+          "action": "INPUT",
+          "weight": 1
+        },
+        {
+          "id": "sym3_6",
+          "label": "?",
+          "output": "?",
+          "action": "INPUT",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "keys": [
+        {
+          "id": "alpha",
+          "label": "ABC",
+          "output": "",
+          "action": "ALPHA_SWITCH",
+          "weight": 1.2
+        },
+        {
+          "id": "globe",
+          "label": "🌐",
+          "output": "",
+          "action": "MODE_SWITCH",
+          "weight": 1.1
+        },
+        {
+          "id": "emoji",
+          "label": "😍",
+          "output": "",
+          "action": "EMOJI",
+          "weight": 1
+        },
+        {
+          "id": "space",
+          "label": "space",
+          "output": "",
+          "action": "SPACE",
+          "weight": 3.6
+        },
+        {
+          "id": "backspace",
+          "label": "⌫",
+          "output": "",
+          "action": "BACKSPACE",
+          "weight": 1.1
+        },
+        {
+          "id": "enter",
+          "label": "↵",
+          "output": "",
+          "action": "ENTER",
+          "weight": 1.2
+        }
+      ]
+    }
+  ]
+}

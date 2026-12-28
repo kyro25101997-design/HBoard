@@ -1,0 +1,51 @@
+package com.hboard
+
+import android.graphics.Color
+
+enum class KeyboardTheme(
+    val displayName: String,
+    val bgColor: Int,
+    val keyNormalColor: Int,
+    val keyPressedColor: Int,
+    val keySpecialColor: Int,
+    val keySpecialPressedColor: Int,
+    val keyShadowColor: Int,
+    val keyBorderColor: Int,
+    val textColor: Int,
+    val isGlass: Boolean = false
+) {
+    IOS_LIGHT(
+        displayName = "iOS Light",
+        bgColor = Color.parseColor("#D1D3D9"),
+        keyNormalColor = Color.parseColor("#FFFFFF"),
+        keyPressedColor = Color.parseColor("#ACB3BF"),
+        keySpecialColor = Color.parseColor("#ACB3BF"),
+        keySpecialPressedColor = Color.parseColor("#FFFFFF"),
+        keyShadowColor = Color.parseColor("#898A8D"),
+        keyBorderColor = Color.TRANSPARENT,
+        textColor = Color.parseColor("#000000")
+    ),
+    IOS_DARK(
+        displayName = "iOS Dark",
+        bgColor = Color.parseColor("#1B1B1B"),
+        keyNormalColor = Color.parseColor("#4A4A4C"),
+        keyPressedColor = Color.parseColor("#6E6E70"),
+        keySpecialColor = Color.parseColor("#2C2C2E"),
+        keySpecialPressedColor = Color.parseColor("#4A4A4C"),
+        keyShadowColor = Color.parseColor("#121212"),
+        keyBorderColor = Color.TRANSPARENT,
+        textColor = Color.parseColor("#FFFFFF")
+    ),
+    LIQUID_GLASS(
+        displayName = "iOS Liquid Glass",
+        bgColor = Color.parseColor("#CC141A26"),
+        keyNormalColor = Color.parseColor("#38FFFFFF"),
+        keyPressedColor = Color.parseColor("#66FFFFFF"),
+        keySpecialColor = Color.parseColor("#1F94A3B8"),
+        keySpecialPressedColor = Color.parseColor("#4D94A3B8"),
+        keyShadowColor = Color.parseColor("#40000000"),
+        keyBorderColor = Color.parseColor("#59FFFFFF"),
+        textColor = Color.parseColor("#FFFFFF"),
+        isGlass = true
+    )
+}

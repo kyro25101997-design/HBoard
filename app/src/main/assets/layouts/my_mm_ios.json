@@ -1,0 +1,56 @@
+{
+  "id": "my_mm_ios",
+  "locale": "my_MM",
+  "rows": [
+    [
+      { "label": "ဋ", "commit": "\u100B", "shift": "\u1027", "weight": 1.0 },
+      { "label": "ဌ", "commit": "\u100C", "shift": "\u103F", "weight": 1.0 },
+      { "label": "ဍ", "commit": "\u100D", "shift": "\u1023", "weight": 1.0 },
+      { "label": "ဎ", "commit": "\u100E", "shift": "\u1024", "weight": 1.0 },
+      { "label": "ဏ", "commit": "\u100F", "shift": "\u1025", "weight": 1.0 },
+      { "label": "ဃ", "commit": "\u1003", "shift": "\u1026", "weight": 1.0 },
+      { "label": "ဈ", "commit": "\u1008", "shift": "\u1029", "weight": 1.0 },
+      { "label": "ည", "commit": "\u100A", "shift": "\u102A", "weight": 1.0 },
+      { "label": "ဠ", "commit": "\u1020", "shift": "\u104C", "weight": 1.0 },
+      { "label": "အ", "commit": "\u1021", "shift": "\u104D", "weight": 1.0 }
+    ],
+    [
+      { "label": "ဆ", "commit": "\u1006", "shift": "\u1038", "weight": 1.0 },
+      { "label": "တ", "commit": "\u1010", "shift": "\u102C", "weight": 1.0 },
+      { "label": "န", "commit": "\u1014", "shift": "\u103A", "weight": 1.0 },
+      { "label": "မ", "commit": "\u1019", "shift": "\u1036", "weight": 1.0 },
+      { "label": "ပ", "commit": "\u1015", "shift": "\u102F", "weight": 1.0 },
+      { "label": "က", "commit": "\u1000", "shift": "\u1030", "weight": 1.0 },
+      { "label": "င", "commit": "\u1004", "shift": "\u102D", "weight": 1.0 },
+      { "label": "သ", "commit": "\u101E", "shift": "\u102E", "weight": 1.0 },
+      { "label": "စ", "commit": "\u1005", "shift": "\u1031", "weight": 1.0 },
+      { "label": "ဟ", "commit": "\u101F", "shift": "\u1032", "weight": 1.0 }
+    ],
+    [
+      { "label": "ဖ", "commit": "\u1016", "shift": "\u103B", "weight": 1.0 },
+      { "label": "ထ", "commit": "\u1011", "shift": "\u103C", "weight": 1.0 },
+      { "label": "ခ", "commit": "\u1001", "shift": "\u103D", "weight": 1.0 },
+      { "label": "လ", "commit": "\u101C", "shift": "\u103E", "weight": 1.0 },
+      { "label": "ဘ", "commit": "\u1018", "shift": "\u1039", "weight": 1.0 },
+      { "label": "ယ", "commit": "\u101A", "shift": "\u1037", "weight": 1.0 },
+      { "label": "ရ", "commit": "\u101B", "shift": "\u102B", "weight": 1.0 },
+      { "label": "ဝ", "commit": "\u101D", "shift": "\u104A", "weight": 1.0 },
+      { "label": "ဂ", "commit": "\u1002", "shift": "\u104B", "weight": 1.0 }
+    ],
+    [
+      { "label": "⇧", "code": -1, "weight": 1.3, "isSpecial": true },
+      { "label": "ဇ", "commit": "\u1007", "shift": "\u1040", "weight": 1.0 },
+      { "label": "ဉ", "commit": "\u1009", "shift": "\u104E", "weight": 1.0 },
+      { "label": "ဒ", "commit": "\u1012", "shift": "\u104F", "weight": 1.0 },
+      { "label": "ဓ", "commit": "\u1013", "shift": "\u200C", "weight": 1.0 },
+      { "label": "ဗ", "commit": "\u1017", "shift": "\u200B", "weight": 1.0 },
+      { "label": "⌫", "code": -5, "weight": 1.4, "isSpecial": true }
+    ],
+    [
+      { "label": "Theme", "code": -100, "weight": 1.4, "isSpecial": true },
+      { "label": "🌐", "code": -101, "weight": 1.1, "isSpecial": true },
+      { "label": "space", "commit": " ", "code": 32, "weight": 4.2, "isSpecial": false },
+      { "label": "return", "code": 10, "weight": 1.8, "isSpecial": true }
+    ]
+  ]
+}
