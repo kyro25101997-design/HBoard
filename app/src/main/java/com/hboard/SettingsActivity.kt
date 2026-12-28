@@ -53,6 +53,49 @@ class SettingsActivity : Activity() {
             setPadding(dp(2), dp(24), dp(2), dp(12))
         }
         content.addView(languages)
+        val clipboardTools = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(12).toFloat()
+                setColor(0xFF1E2937.toInt())
+                setStroke(dp(1), 0x22FFFFFF)
+            }
+        }
+        clipboardTools.addView(TextView(this).apply {
+            text = "Clipboard history"
+            textSize = 16f
+            setTextColor(0xFFF8FAFC.toInt())
+        })
+        clipboardTools.addView(TextView(this).apply {
+            text = "Clear the clipboard items saved by HBoard on this device."
+            textSize = 13f
+            setTextColor(0xFF94A3B8.toInt())
+            setPadding(0, dp(5), 0, dp(10))
+        })
+        clipboardTools.addView(TextView(this).apply {
+            text = "Clear history"
+            textSize = 14f
+            gravity = Gravity.CENTER
+            setTextColor(0xFFFFFFFF.toInt())
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(9).toFloat()
+                setColor(0xFF334155.toInt())
+            }
+            setOnClickListener {
+                prefs.edit().remove("clipboard_history").apply()
+                android.widget.Toast.makeText(
+                    this@SettingsActivity, "Clipboard history cleared", android.widget.Toast.LENGTH_SHORT
+                ).show()
+            }
+        })
+        val clipboardWrapper = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, 0, 0, dp(10))
+            addView(clipboardTools)
+        }
+        content.addView(clipboardWrapper)
         val back = TextView(this).apply {
             text = "Done"
             textSize = 16f
