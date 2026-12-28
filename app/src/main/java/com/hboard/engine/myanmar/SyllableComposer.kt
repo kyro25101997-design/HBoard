@@ -38,7 +38,9 @@ class SyllableComposer {
                 }
             }
             // Include leading kinzi if this cluster begins with NGA + ASAT + VIRAMA.
-            if (start >= 3 && buffer.substring(start - 3, start) == "\u1004\u103A\u1039") start -= 3
+            // The trailing virama has already been included in the deletion range;
+            // include the preceding NGA + ASAT that form kinzi as well.
+            if (start >= 2 && buffer.substring(start - 2, start) == "\u1004\u103A") start -= 2
         }
         buffer.delete(start, buffer.length)
         return buffer.toString()
