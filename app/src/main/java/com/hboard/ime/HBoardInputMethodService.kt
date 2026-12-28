@@ -258,7 +258,7 @@ class HBoardInputMethodService : InputMethodService() {
 
     private fun refreshKeyboard() {
         layout = loadLayout(layoutId)
-        inputView = buildKeyboard(layout!!)
+        setInputView(buildKeyboard(layout!!))
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
