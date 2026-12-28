@@ -17,11 +17,13 @@ class HBoardService : InputMethodService() {
     private val resolver = KeyEventResolver()
     private lateinit var layouts: KeyboardLayoutProvider
     private lateinit var activeLayout: LayoutDefinition
+    private var lastTextLayout: LayoutDefinition? = null
     private var keyboard: KeyboardView? = null
 
     override fun onCreateInputView(): View {
         layouts = KeyboardLayoutProvider(this)
         activeLayout = layouts.loadDefault()
+        lastTextLayout = activeLayout
         return KeyboardView(this, activeLayout) { handleKey(it) }.also { keyboard = it }
     }
 
@@ -59,8 +61,8 @@ class HBoardService : InputMethodService() {
             is KeyResolution.Action -> when (result.type) {
                 KeyType.BACKSPACE -> backspace(ic)
                 KeyType.SPACE -> { flush(ic); ic.commitText(" ", 1) }
-                KeyType.MODE_SWITCH -> switchLayout(if (activeLayout.layoutId == "symbols_1") layouts.loadDefault() else layouts.loadSymbols(), ic)
-                KeyType.LANG_SWITCH -> switchLayout(if (activeLayout.language == "en_US") layouts.loadDefault() else layouts.loadEnglishQwerty(), ic)
+                KeyType.MODE_SWITCH -> switchLayout(if (activeLayout.layoutId == "symbols_1") lastTextLayout ?: layouts.loadDefault() else layouts.loadSymbols(), ic)
+                KeyType.LANG_SWITCH -> switchLayout(if (activeLayout.language == "en_US") lastTextLayout ?: layouts.loadDefault() else if (activeLayout.layoutId == "symbols_1") lastTextLayout ?: layouts.loadDefault() else layouts.loadEnglishQwerty(), ic)
                 KeyType.PANEL_TOGGLE -> flush(ic)
                 else -> Unit
             }
@@ -83,8 +85,21 @@ class HBoardService : InputMethodService() {
         }
     }
 
+    fun selectLayout(layoutId: String) {
+        if (!::layouts.isInitialized) layouts = KeyboardLayoutProvider(this)
+        val next = when (layoutId) {
+            "mm_standard_4row" -> layouts.loadDefault()
+            "mm_qwerty_mapped" -> layouts.loadMyanmarQwerty()
+            "en_qwerty" -> layouts.loadEnglishQwerty()
+            "symbols_1" -> layouts.loadSymbols()
+            else -> return
+        }
+        currentInputConnection?.let { switchLayout(next, it) }
+    }
+
     private fun switchLayout(next: LayoutDefinition, ic: InputConnection) {
         flush(ic)
+        if (next.layoutId != "symbols_1") lastTextLayout = next
         activeLayout = next
         state.setMode(if (next.language == "en_US") InputMode.ENGLISH else if (next.layoutId == "symbols_1") InputMode.SYMBOLS else InputMode.MYANMAR_UNICODE)
         keyboard?.showLayout(next, resolver.layer)
