@@ -18,6 +18,11 @@ import com.hboard.layout.KeyboardLayout
 import com.hboard.layout.KeyboardLayoutParser
 import com.hboard.layout.PopupPositionCalculator
 import com.hboard.layout.PopupRect
+import com.hboard.model.KeySpec
+import com.hboard.model.KeyboardLayoutSpec
+import com.hboard.model.LayoutJsonLoader
+import com.hboard.theme.KeyboardTheme
+import com.hboard.ui.IosKeyboardView
 import com.hboard.unicode.MyanmarSyllableComposer
 import java.util.Locale
 
@@ -30,10 +35,66 @@ class HBoardInputMethodService : InputMethodService() {
     private var shifted = false
     private var symbolsMode = false
     private var popupWindow: PopupWindow? = null
+    private lateinit var iosKeyboardView: IosKeyboardView
 
-    override fun onCreateInputView(): View {
-        layout = loadLayout(activeLayoutAsset())
-        return buildKeyboard(layout!!)
+    override fun onCreateInputView(): View = buildIosKeyboard()
+
+    private fun loadIosLayout(): KeyboardLayoutSpec {
+        val asset = if (layoutId == "myanmar_basic") "layouts/my_mm_ios.json" else "layouts/en_us_ios.json"
+        return LayoutJsonLoader.loadFromAssets(this, asset)
+    }
+
+    private fun buildIosKeyboard(): View {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(5), dp(5), dp(5), dp(7))
+            minimumHeight = dp(290)
+            setBackgroundColor(0xFF151D27.toInt())
+        }
+        root.addView(buildToolbar(), LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(38)
+        ))
+        iosKeyboardView = IosKeyboardView(this).apply {
+            theme = KeyboardTheme.fromId(
+                getSharedPreferences("hboard_preferences", MODE_PRIVATE).getString("keyboard_theme", "ios_light")
+            )
+            layoutSpec = loadIosLayout()
+            onThemeChanged = { selected ->
+                getSharedPreferences("hboard_preferences", MODE_PRIVATE).edit()
+                    .putString("keyboard_theme", selected.id).apply()
+            }
+            onKeyTriggered = { key, shifted -> handleIosKey(key, shifted) }
+        }
+        root.addView(iosKeyboardView, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+        ))
+        return root
+    }
+
+    private fun handleIosKey(key: KeySpec, wasShifted: Boolean) {
+        val connection = currentInputConnection ?: return
+        when (key.code) {
+            -101 -> dispatchKey(KeyboardKey("toolbar_language", "🌐", action = KeyAction.MODE_SWITCH))
+            -5 -> backspace()
+            10 -> performEnter()
+            32 -> {
+                finishComposition()
+                connection.commitText(" ", 1)
+            }
+            else -> {
+                val output = when {
+                    wasShifted && !key.shift.isNullOrEmpty() -> key.shift
+                    wasShifted && key.commit != null && layoutId == "english_qwerty" ->
+                        key.commit.uppercase(Locale.ROOT)
+                    else -> key.commit
+                }
+                if (!output.isNullOrEmpty()) {
+                    // Preserve the exact supplied Myanmar Unicode sequence, including ZWNJ/ZWSP.
+                    finishComposition()
+                    connection.commitText(output, 1)
+                }
+            }
+        }
     }
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
@@ -41,6 +102,7 @@ class HBoardInputMethodService : InputMethodService() {
         composer.reset()
         shifted = false
         symbolsMode = false
+        if (::iosKeyboardView.isInitialized) iosKeyboardView.isShifted = false
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
@@ -669,8 +731,12 @@ class HBoardInputMethodService : InputMethodService() {
     }
 
     private fun refreshKeyboard() {
-        layout = loadLayout(activeLayoutAsset())
-        setInputView(buildKeyboard(layout!!))
+        if (::iosKeyboardView.isInitialized) {
+            iosKeyboardView.layoutSpec = loadIosLayout()
+            iosKeyboardView.isShifted = shifted
+        } else {
+            setInputView(buildIosKeyboard())
+        }
     }
 
     private fun showEmojiPanel() {
