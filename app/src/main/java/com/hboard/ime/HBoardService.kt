@@ -94,7 +94,7 @@ class HBoardService : InputMethodService() {
                     if (stacked in 0x1000..0x1021) index -= Character.charCount(stacked)
                 }
             }
-            if (index >= 3 && before.substring(index - 3, index) == "\u1004\u103A\u1039") index -= 3
+            if (index >= 2 && before.substring(index - 2, index) == "\u1004\u103A") index -= 2
         }
         ic.deleteSurroundingText(before.length - index, 0)
     }
