@@ -17,24 +17,33 @@ object AndroidInputGuard {
         )) || (klass == InputType.TYPE_CLASS_NUMBER &&
             variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD)
     }
-    fun historyAndLoggingAllowed(inputType: Int) = !isSensitiveInput(inputType)
+
+    /** Callers must use this gate before recording history, diagnostics or text logs. */
+    fun historyAndLoggingAllowed(inputType: Int): Boolean = !isSensitiveInput(inputType)
+
+    /** Full normalization is deferred until composition has ended or focus is lost. */
     fun normalizeWhenCommitted(editText: EditText): Boolean {
         if (isSensitiveInput(editText.inputType)) return false
         val editable = editText.text ?: return false
         if (editable is Spannable &&
             (BaseInputConnection.getComposingSpanStart(editable) >= 0 ||
              BaseInputConnection.getComposingSpanEnd(editable) >= 0)) return false
+
         val before = editable.toString()
         val after = UnicodeNormalizer.normalize(before)
         if (before == after) return false
-        val start = editText.selectionStart.coerceAtLeast(0)
-        val end = editText.selectionEnd.coerceAtLeast(0)
-        val delta = after.length - before.length
+
+        val oldStart = editText.selectionStart.coerceIn(0, before.length)
+        val oldEnd = editText.selectionEnd.coerceIn(0, before.length)
+        // Map each cursor endpoint through the normalized prefix, rather than
+        // applying one global length delta (which jumps cursors before edits).
+        val newStart = UnicodeNormalizer.normalize(before.substring(0, oldStart)).length
+        val newEnd = UnicodeNormalizer.normalize(before.substring(0, oldEnd)).length
         editText.setText(after)
-        editText.setSelection((start + delta).coerceIn(0, after.length),
-            (end + delta).coerceIn(0, after.length))
+        editText.setSelection(newStart.coerceIn(0, after.length), newEnd.coerceIn(0, after.length))
         return true
     }
+
     fun attach(editText: EditText) {
         if (isSensitiveInput(editText.inputType)) return
         editText.setOnFocusChangeListener { view, hasFocus ->
