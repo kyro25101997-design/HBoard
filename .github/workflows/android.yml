@@ -51,12 +51,26 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Remove broken AppCompat nine-patch overrides
+      - name: Clean conflicting copied AppCompat resources
         shell: bash
         run: |
           set -euo pipefail
-          find "${{ env.PROJECT_DIR }}/app/src/main/res" \
-            -type f -name 'abc_list_divider_mtrl_alpha.9.png' -print -delete || true
+          RES="${{ env.PROJECT_DIR }}/app/src/main/res"
+          # AppCompat supplies these resources. Old copied copies in the app
+          # module are invalid nine-patches and conflict with the dependency.
+          find "$RES" -type f -name 'abc_*.9.png' -print -delete || true
+          python3 - "$RES" <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          duplicate_attrs = {"navigationMode", "tintMode", "tickMarkTintMode", "autoSizeTextType"}
+          pattern = re.compile(r'\s*<attr\s+name=["\'](' + "|".join(sorted(duplicate_attrs)) + r')["\'][^>]*/>')
+          for path in root.glob("values*/*.xml"):
+              text = path.read_text(encoding="utf-8")
+              cleaned, count = pattern.subn("", text)
+              if count:
+                  path.write_text(cleaned, encoding="utf-8")
+                  print(f"Removed {count} duplicate AppCompat attr declaration(s) from {path}")
+          PY
 
       - name: Build debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
