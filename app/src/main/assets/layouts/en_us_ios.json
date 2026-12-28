@@ -1,0 +1,34 @@
+{
+  "id": "en_us_ios",
+  "locale": "en_US",
+  "rows": [
+    [
+      { "label": "q", "commit": "q" }, { "label": "w", "commit": "w" },
+      { "label": "e", "commit": "e" }, { "label": "r", "commit": "r" },
+      { "label": "t", "commit": "t" }, { "label": "y", "commit": "y" },
+      { "label": "u", "commit": "u" }, { "label": "i", "commit": "i" },
+      { "label": "o", "commit": "o" }, { "label": "p", "commit": "p" }
+    ],
+    [
+      { "label": "a", "commit": "a" }, { "label": "s", "commit": "s" },
+      { "label": "d", "commit": "d" }, { "label": "f", "commit": "f" },
+      { "label": "g", "commit": "g" }, { "label": "h", "commit": "h" },
+      { "label": "j", "commit": "j" }, { "label": "k", "commit": "k" },
+      { "label": "l", "commit": "l" }
+    ],
+    [
+      { "label": "⇧", "code": -1, "weight": 1.4, "isSpecial": true },
+      { "label": "z", "commit": "z" }, { "label": "x", "commit": "x" },
+      { "label": "c", "commit": "c" }, { "label": "v", "commit": "v" },
+      { "label": "b", "commit": "b" }, { "label": "n", "commit": "n" },
+      { "label": "m", "commit": "m" },
+      { "label": "⌫", "code": -5, "weight": 1.4, "isSpecial": true }
+    ],
+    [
+      { "label": "Theme", "code": -100, "weight": 1.4, "isSpecial": true },
+      { "label": "🌐", "code": -101, "weight": 1.1, "isSpecial": true },
+      { "label": "space", "commit": " ", "code": 32, "weight": 4.2, "isSpecial": false },
+      { "label": "return", "code": 10, "weight": 1.8, "isSpecial": true }
+    ]
+  ]
+}
