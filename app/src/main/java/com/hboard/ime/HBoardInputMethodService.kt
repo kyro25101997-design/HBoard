@@ -602,15 +602,21 @@ class HBoardInputMethodService : InputMethodService() {
         val decor = window?.window?.decorView ?: return
         val frame = Rect()
         decor.getWindowVisibleDisplayFrame(frame)
-        val emojis = listOf(
-            "😀", "😁", "😂", "🤣", "😊", "😍",
-            "🥰", "😘", "😎", "😭", "😡", "🤔",
-            "👍", "👎", "👏", "🙏", "❤️", "💔",
-            "🔥", "🎉", "🌹", "✨", "💯", "🐱"
+
+        val categories = linkedMapOf(
+            "All" to listOf("😀","😁","😂","🤣","😊","😍","🥰","😘","😎","😭","😡","🤔","👍","👎","👏","🙏","❤️","💔","🔥","🎉","🌹","✨","💯","🐱","🐶","🐼","🌈","☀️","🍎","🍕","☕","⚽","🎵","🚗","✈️","🏠"),
+            "Smileys" to listOf("😀","😁","😂","🤣","😊","😍","🥰","😘","😎","😭","😡","🤔","😴","🥳","😇","🙄","😅","😆"),
+            "Gestures" to listOf("👍","👎","👏","🙏","👌","✌️","🤝","💪","👋","🤞","🫶","🙌"),
+            "Hearts" to listOf("❤️","🧡","💛","💚","💙","💜","🖤","🤍","💔","💕","💞","💘"),
+            "Nature" to listOf("🌹","🌻","🌈","☀️","🌙","⭐","🔥","🌸","🍀","🌳","🐱","🐶","🐼","🦋"),
+            "Food" to listOf("🍎","🍉","🍕","🍔","🍟","🍰","🍩","☕","🍵","🍜","🍓","🥭"),
+            "Activities" to listOf("⚽","🏀","🎮","🎵","🎉","🎁","🎨","📚","🚗","✈️","🏠","💯")
         )
+        var selectedCategory = "All"
+        var query = ""
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(6), dp(6), dp(6), dp(6))
+            setPadding(dp(8), dp(8), dp(8), dp(8))
             background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
                 intArrayOf(0xFF334155.toInt(), 0xFF111827.toInt())
@@ -620,36 +626,126 @@ class HBoardInputMethodService : InputMethodService() {
             }
             elevation = dp(12).toFloat()
         }
-        emojis.chunked(6).forEach { group ->
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            group.forEach { emoji ->
-                val item = TextView(this).apply {
-                    text = emoji
-                    textSize = 27f
+        val search = android.widget.EditText(this).apply {
+            hint = "Search emoji"
+            setSingleLine(true)
+            textSize = 14f
+            setTextColor(0xFFF8FAFC.toInt())
+            setHintTextColor(0xFF94A3B8.toInt())
+            setPadding(dp(10), 0, dp(10), 0)
+            background = GradientDrawable().apply {
+                cornerRadius = dp(9).toFloat()
+                setColor(0xFF1E293B.toInt())
+                setStroke(dp(1), 0x3348FFFFFF)
+            }
+        }
+        panel.addView(search, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(38)
+        ))
+        val categoryScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            setPadding(0, dp(6), 0, dp(5))
+        }
+        val categoryRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        categoryScroll.addView(categoryRow)
+        panel.addView(categoryScroll, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(42)
+        ))
+        val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val contentScroll = android.widget.ScrollView(this).apply {
+            isFillViewport = false
+            addView(grid)
+        }
+        panel.addView(contentScroll, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+        ))
+
+        fun renderGrid() {
+            grid.removeAllViews()
+            val sourceList = if (selectedCategory == "All") categories["All"].orEmpty()
+                else categories[selectedCategory].orEmpty()
+            val filtered = if (query.isBlank()) sourceList else {
+                val matches = categories.values.flatten().distinct().filter {
+                    it.contains(query, ignoreCase = true)
+                }
+                if (matches.isEmpty()) sourceList.filter { it == query } else matches
+            }
+            filtered.distinct().chunked(6).forEach { group ->
+                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                group.forEach { emoji ->
+                    val item = TextView(this).apply {
+                        text = emoji
+                        textSize = 26f
+                        gravity = Gravity.CENTER
+                        setOnClickListener {
+                            currentInputConnection?.commitText(emoji, 1)
+                            dismissKeyPopup()
+                        }
+                    }
+                    row.addView(item, LinearLayout.LayoutParams(0, dp(44), 1f))
+                }
+                grid.addView(row, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(44)
+                ))
+            }
+            if (filtered.isEmpty()) {
+                grid.addView(TextView(this).apply {
+                    text = "No emoji found"
                     gravity = Gravity.CENTER
+                    setTextColor(0xFF94A3B8.toInt())
+                    textSize = 13f
+                }, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(60)
+                ))
+            }
+        }
+        fun renderCategories() {
+            categoryRow.removeAllViews()
+            categories.keys.forEach { category ->
+                val chip = TextView(this).apply {
+                    text = category
+                    textSize = 12f
+                    gravity = Gravity.CENTER
+                    setPadding(dp(10), 0, dp(10), 0)
+                    setTextColor(0xFFF8FAFC.toInt())
+                    background = GradientDrawable().apply {
+                        cornerRadius = dp(14).toFloat()
+                        setColor(if (category == selectedCategory) 0xFF2563EB.toInt() else 0xFF202B38.toInt())
+                    }
                     setOnClickListener {
-                        currentInputConnection?.commitText(emoji, 1)
-                        dismissKeyPopup()
+                        selectedCategory = category
+                        renderCategories()
+                        renderGrid()
                     }
                 }
-                row.addView(item, LinearLayout.LayoutParams(0, dp(43), 1f))
+                val params = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, dp(30)
+                )
+                params.setMargins(0, 0, dp(5), 0)
+                categoryRow.addView(chip, params)
             }
-            panel.addView(row, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(43)
-            ))
         }
+        search.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                query = s?.toString().orEmpty()
+                renderGrid()
+            }
+            override fun afterTextChanged(s: android.text.Editable?) = Unit
+        })
+        renderCategories()
+        renderGrid()
+
         val popupWidth = (frame.width() - dp(20)).coerceAtMost(dp(370)).coerceAtLeast(dp(240))
-        val popupHeight = dp(184)
+        val popupHeight = (frame.height() - dp(24)).coerceAtMost(dp(330)).coerceAtLeast(dp(210))
         val popup = PopupWindow(panel, popupWidth, popupHeight, true).apply {
             isOutsideTouchable = true
             isTouchable = true
             elevation = dp(12).toFloat()
-            setBackgroundDrawable(
-                GradientDrawable().apply {
-                    setColor(0xFF1E293B.toInt())
-                    cornerRadius = dp(16).toFloat()
-                }
-            )
+            setBackgroundDrawable(GradientDrawable().apply {
+                setColor(0xFF1E293B.toInt())
+                cornerRadius = dp(16).toFloat()
+            })
         }
         popupWindow = popup
         popup.setOnDismissListener { if (popupWindow === popup) popupWindow = null }
