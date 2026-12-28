@@ -706,10 +706,29 @@ class HBoardInputMethodService : InputMethodService() {
             val sourceList = if (selectedCategory == "All") categories["All"].orEmpty()
                 else categories[selectedCategory].orEmpty()
             val filtered = if (query.isBlank()) sourceList else {
-                val matches = categories.values.flatten().distinct().filter {
+                val searchIndex = mapOf(
+                    "smile" to listOf("😀","😁","😊","😍","🥰","😎","😇","🥳"),
+                    "laugh" to listOf("😂","🤣","😅","😆"),
+                    "sad" to listOf("😭","💔"),
+                    "angry" to listOf("😡"),
+                    "think" to listOf("🤔","🙄"),
+                    "heart" to listOf("❤️","🧡","💛","💚","💙","💜","🖤","🤍","💕","💞","💘"),
+                    "love" to listOf("❤️","😍","🥰","😘","💕","💞","💘","🌹"),
+                    "hand" to listOf("👍","👎","👏","🙏","👌","✌️","🤝","💪","👋","🤞","🫶","🙌"),
+                    "animal" to listOf("🐱","🐶","🐼","🦋"),
+                    "nature" to listOf("🌹","🌻","🌈","☀️","🌙","⭐","🌸","🍀","🌳"),
+                    "food" to listOf("🍎","🍉","🍕","🍔","🍟","🍰","🍩","☕","🍵","🍜","🍓","🥭"),
+                    "sport" to listOf("⚽","🏀"),
+                    "music" to listOf("🎵"),
+                    "fire" to listOf("🔥"),
+                    "party" to listOf("🎉","🎁")
+                )
+                val matches = searchIndex.filterKeys {
+                    it.contains(query, ignoreCase = true) || query.contains(it, ignoreCase = true)
+                }.values.flatten().distinct()
+                if (matches.isNotEmpty()) matches else sourceList.filter {
                     it.contains(query, ignoreCase = true)
                 }
-                if (matches.isEmpty()) sourceList.filter { it == query } else matches
             }
             filtered.distinct().chunked(6).forEach { group ->
                 val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
