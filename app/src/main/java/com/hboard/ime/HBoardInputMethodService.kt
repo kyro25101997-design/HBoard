@@ -17,9 +17,8 @@ import com.hboard.layout.KeyboardLayoutParser
 import com.hboard.layout.PopupPositionCalculator
 import com.hboard.layout.PopupRect
 import com.hboard.unicode.MyanmarSyllableComposer
-import java.util.Locale
 
-/** JSON-driven IME: assets define every row, key and popup; service only renders and dispatches. */
+/** JSON-driven IME: each language can provide an optional dedicated Shift layer. */
 class HBoardInputMethodService : InputMethodService() {
     private val parser = KeyboardLayoutParser()
     private val composer = MyanmarSyllableComposer()
@@ -42,12 +41,14 @@ class HBoardInputMethodService : InputMethodService() {
     override fun onFinishInputView(finishingInput: Boolean) {
         dismissKeyPopup()
         finishComposition()
+        shifted = false
         super.onFinishInputView(finishingInput)
     }
 
     override fun onFinishInput() {
         dismissKeyPopup()
         finishComposition()
+        shifted = false
         super.onFinishInput()
     }
 
@@ -57,26 +58,24 @@ class HBoardInputMethodService : InputMethodService() {
     }
 
     private fun buildKeyboard(data: KeyboardLayout): View {
+        val visibleRows = if (shifted && data.shiftRows.isNotEmpty()) data.shiftRows else data.rows
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(5), dp(5), dp(5), dp(7))
             setBackgroundColor(0xFF151D27.toInt())
         }
-        data.rows.forEach { rowSpec ->
+        visibleRows.forEach { rowSpec ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER
             }
             rowSpec.keys.forEach { key ->
-                val shownLabel = if (shifted && key.action == KeyAction.INPUT) {
-                    key.label.uppercase(Locale.ROOT)
-                } else key.label
                 val keyView = TextView(this).apply {
-                    text = shownLabel
+                    text = key.label
                     textSize = 19f
                     gravity = Gravity.CENTER
                     setTextColor(0xFFF1F5F9.toInt())
-                    setBackgroundColor(keyColor(key))
+                    background = keyBackground(key, shifted)
                     isFocusable = false
                     setOnClickListener { dispatchKey(key) }
                     setOnLongClickListener {
@@ -97,18 +96,24 @@ class HBoardInputMethodService : InputMethodService() {
         return root
     }
 
-    private fun keyColor(key: KeyboardKey): Int = when (key.action) {
-        KeyAction.ENTER -> 0xFF2563EB.toInt()
-        KeyAction.SHIFT, KeyAction.BACKSPACE, KeyAction.MODE_SWITCH, KeyAction.LANGUAGE_SWITCH ->
-            0xFF303B49.toInt()
-        else -> 0xFF263241.toInt()
-    }
+    private fun keyBackground(key: KeyboardKey, isShifted: Boolean): GradientDrawable =
+        GradientDrawable().apply {
+            cornerRadius = dp(8).toFloat()
+            val color = when (key.action) {
+                KeyAction.ENTER -> 0xFF2563EB.toInt()
+                KeyAction.SHIFT -> if (isShifted) 0xFF2563EB.toInt() else 0xFF3A4859.toInt()
+                KeyAction.BACKSPACE, KeyAction.MODE_SWITCH, KeyAction.LANGUAGE_SWITCH ->
+                    0xFF303B49.toInt()
+                else -> 0xFF263241.toInt()
+            }
+            setColor(color)
+            setStroke(dp(1), 0x18FFFFFF)
+        }
 
     private fun dispatchKey(key: KeyboardKey) {
         when (key.action) {
             KeyAction.INPUT -> {
-                val output = if (shifted) key.output.uppercase(Locale.ROOT) else key.output
-                typeText(output)
+                typeText(key.output)
                 if (shifted) {
                     shifted = false
                     refreshKeyboard()
@@ -119,13 +124,26 @@ class HBoardInputMethodService : InputMethodService() {
                 refreshKeyboard()
             }
             KeyAction.BACKSPACE -> backspace()
-            KeyAction.SPACE -> typeText(" ")
-            KeyAction.ENTER -> performEnter()
+            KeyAction.SPACE -> {
+                typeText(" ")
+                if (shifted) {
+                    shifted = false
+                    refreshKeyboard()
+                }
+            }
+            KeyAction.ENTER -> {
+                performEnter()
+                if (shifted) {
+                    shifted = false
+                    refreshKeyboard()
+                }
+            }
             KeyAction.MODE_SWITCH, KeyAction.LANGUAGE_SWITCH -> {
                 dismissKeyPopup()
                 finishComposition()
                 layoutId = if (layoutId == "myanmar_basic") "english_qwerty" else "myanmar_basic"
                 layout = loadLayout(layoutId)
+                shifted = false
                 refreshKeyboard()
             }
         }
@@ -216,7 +234,13 @@ class HBoardInputMethodService : InputMethodService() {
                     selectAt(event.rawX)
                     val choice = key.popup.getOrNull(selectedIndex)
                     dismissKeyPopup()
-                    if (choice != null) typeText(choice)
+                    if (choice != null) {
+                        typeText(choice)
+                        if (shifted) {
+                            shifted = false
+                            refreshKeyboard()
+                        }
+                    }
                     true
                 }
                 android.view.MotionEvent.ACTION_CANCEL -> {
